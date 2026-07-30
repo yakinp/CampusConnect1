@@ -49,25 +49,23 @@ fun SuperAdminDashboardScreen(
 
                 1 -> {
 
-                    UploadNotesScreen()
+                    UploadNotesScreen(
+                        branch = "CSE",
+                        semester = "3",
+                        subject = "OOP"
+                    )
 
                 }
 
                 2 -> {
 
-                    ComingSoonScreen("Analytics")
+                    ComingSoonScreen("Marketplace")
 
                 }
 
                 3 -> {
 
-                    ComingSoonScreen("Announcements")
-
-                }
-
-                4 -> {
-
-                    ProfileScreen(
+                    SuperAdminProfileScreen(
                         onLogout = onLogout
                     )
 

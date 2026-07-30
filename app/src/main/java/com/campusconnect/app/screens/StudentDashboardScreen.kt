@@ -9,9 +9,21 @@ import com.campusconnect.app.components.BottomBar
 import com.campusconnect.app.components.StudentHomeContent
 import java.util.Calendar
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.tooling.preview.Preview
+import com.campusconnect.app.screens.StudentSubjectsScreen
+
+
 @Composable
 fun StudentDashboardScreen(
-    onLogout: () -> Unit
+
+    onLogout: () -> Unit,
+
+    onOpenSubject: (String, String, String) -> Unit,
+
+    onOpenTimetable: () -> Unit,
+
+    onOpenMarketplace: () -> Unit
+
 ) {
 
     var selectedTab by remember {
@@ -53,30 +65,52 @@ fun StudentDashboardScreen(
 
                             when (menu) {
 
+                                "Notes" -> {
+                                    selectedTab = 1
+                                }
+
+                                "Marketplace" -> {
+                                    onOpenMarketplace()
+                                }
+
                                 "Lost & Found" -> {
-                                    selectedTab = 5
+                                    selectedTab = 4
+                                }
+
+                                "Timetable" -> {
+                                    onOpenTimetable()
                                 }
 
                                 else -> {
-                                    // We'll connect Notes, Marketplace, etc. later
+                                    // Coming soon
                                 }
-
                             }
-
                         }
+
                     )
 
                 }
 
                 1 -> {
 
-                    NotesScreen()
+                    StudentSubjectsScreen(
 
+                        onSubjectClick = { subject, branch, semester ->
+
+                            onOpenSubject(
+                                subject,
+                                branch,
+                                semester
+                            )
+
+                        }
+
+                    )
                 }
 
                 2 -> {
 
-                    ComingSoonScreen("Marketplace")
+                    onOpenMarketplace()
 
                 }
 

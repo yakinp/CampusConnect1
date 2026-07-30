@@ -22,6 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.campusconnect.app.components.ComingSoonDialog
 
 data class SuperAdminItem(
     val title: String,
@@ -30,6 +35,14 @@ data class SuperAdminItem(
 
 @Composable
 fun SuperAdminHomeContent() {
+
+    var showComingSoon by remember {
+        mutableStateOf(false)
+    }
+
+    var featureName by remember {
+        mutableStateOf("")
+    }
 
     val menu = listOf(
         SuperAdminItem("Create Admin", Icons.Default.PersonAdd),
@@ -66,7 +79,13 @@ fun SuperAdminHomeContent() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(150.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+                    onClick = {
+
+                        featureName = item.title
+                        showComingSoon = true
+
+                    }
                 ) {
 
                     Column(
@@ -96,5 +115,19 @@ fun SuperAdminHomeContent() {
         }
 
     }
+
+    ComingSoonDialog(
+
+        showDialog = showComingSoon,
+
+        featureName = featureName,
+
+        onDismiss = {
+
+            showComingSoon = false
+
+        }
+
+    )
 
 }

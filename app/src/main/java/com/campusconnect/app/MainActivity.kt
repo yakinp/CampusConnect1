@@ -13,6 +13,8 @@ import com.campusconnect.app.screens.LoginScreen
 import com.campusconnect.app.screens.SplashScreen
 
 import com.campusconnect.app.navigation.AppNavigation
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.LaunchedEffect
 
 import androidx.compose.runtime.LaunchedEffect
 import android.util.Log
@@ -26,15 +28,21 @@ class MainActivity : ComponentActivity() {
 
             var showSplash by remember { mutableStateOf(true) }
 
-            if (showSplash) {
-                SplashScreen(
-                    onTimeout = {
-                        showSplash = false
-                    }
-                )
-            } else {
-                AppNavigation()
+            LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(2500)
+                showSplash = false
             }
+
+            if (showSplash) {
+
+                SplashScreen()
+
+            } else {
+
+                AppNavigation()
+
+            }
+
         }
     }
 }

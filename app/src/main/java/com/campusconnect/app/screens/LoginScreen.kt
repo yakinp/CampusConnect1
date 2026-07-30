@@ -14,6 +14,22 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import androidx.compose.ui.tooling.preview.Preview
+
+
+
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun LoginScreenV2Preview() {
+    LoginScreen(
+        onRegisterClick = {},
+
+        onNavigateToStudent = {},
+        onNavigateToAdmin = {},
+        onNavigateToSuperAdmin = {}
+    )
+}
 
 @Composable
 fun LoginScreen(
@@ -185,6 +201,25 @@ fun LoginScreen(
         ) {
 
             Text("Login")
+
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = "────────  OR  ────────"
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        OutlinedButton(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                // Google Sign-In (next step)
+            }
+        ) {
+
+            Text("Continue with Google")
 
         }
 

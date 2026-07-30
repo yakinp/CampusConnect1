@@ -16,11 +16,17 @@ import com.campusconnect.app.repository.NotesRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UploadNotesScreen() {
+fun UploadNotesScreen(
 
-    var department by remember { mutableStateOf("") }
-    var semester by remember { mutableStateOf("") }
-    var subject by remember { mutableStateOf("") }
+    branch: String,
+
+    semester: String,
+
+    subject: String
+
+) {
+
+
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var pdfUri by remember {
@@ -35,21 +41,7 @@ fun UploadNotesScreen() {
         mutableStateOf(false)
     }
 
-    val departments = listOf(
-        "CSE",
-        "IT",
-        "AIML",
-        "ECE",
-        "EEE",
-        "Civil",
-        "Mechanical"
-    )
 
-    val semesters = listOf(
-        "1","2","3","4","5","6","7","8"
-    )
-    var departmentExpanded by remember { mutableStateOf(false) }
-    var semesterExpanded by remember { mutableStateOf(false) }
     val pdfPickerLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.GetContent()
@@ -73,121 +65,34 @@ fun UploadNotesScreen() {
             style = MaterialTheme.typography.headlineMedium
         )
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "Subject: $subject",
+            style = MaterialTheme.typography.titleMedium
+        )
+
+        Text(
+            text = "Branch: $branch"
+        )
+
+        Text(
+            text = "Semester: $semester"
+        )
+
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Department Dropdown
-        ExposedDropdownMenuBox(
-            expanded = departmentExpanded,
-            onExpandedChange = {
-                departmentExpanded = !departmentExpanded
-            }
-        ) {
+        Spacer(modifier = Modifier.height(20.dp))
 
-            OutlinedTextField(
-                value = department,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text("Department") },
-                trailingIcon = {
-                    ExposedDropdownMenuDefaults.TrailingIcon(
-                        expanded = departmentExpanded
-                    )
-                },
-                modifier = Modifier
-                    .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                    .fillMaxWidth()
-            )
 
-            ExposedDropdownMenu(
-                expanded = departmentExpanded,
-                onDismissRequest = {
-                    departmentExpanded = false
-                }
-            ) {
-
-                departments.forEach {
-
-                    DropdownMenuItem(
-                        text = {
-                            Text(it)
-                        },
-                        onClick = {
-
-                            department = it
-                            departmentExpanded = false
-
-                        }
-                    )
-
-                }
-
-            }
-
-        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         // Semester Dropdown
-        ExposedDropdownMenuBox(
-            expanded = semesterExpanded,
-            onExpandedChange = {
-                semesterExpanded = !semesterExpanded
-            }
-        ) {
 
-            OutlinedTextField(
-                value = semester,
-                onValueChange = {},
-                readOnly = true,
-                label = { Text("Semester") },
-                trailingIcon = {
-                    ExposedDropdownMenuDefaults.TrailingIcon(
-                        expanded = semesterExpanded
-                    )
-                },
-                modifier = Modifier
-                    .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                    .fillMaxWidth()
-            )
-
-            ExposedDropdownMenu(
-                expanded = semesterExpanded,
-                onDismissRequest = {
-                    semesterExpanded = false
-                }
-            ) {
-
-                semesters.forEach {
-
-                    DropdownMenuItem(
-                        text = {
-                            Text(it)
-                        },
-                        onClick = {
-
-                            semester = it
-                            semesterExpanded = false
-
-                        }
-                    )
-
-                }
-
-            }
-
-        }
 
         Spacer(modifier = Modifier.height(20.dp))
-        OutlinedTextField(
-            value = subject,
-            onValueChange = {
-                subject = it
-            },
-            label = {
-                Text("Subject")
-            },
-            modifier = Modifier.fillMaxWidth()
-        )
+
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -249,6 +154,21 @@ fun UploadNotesScreen() {
 
                 isUploading = true
 
+                if (
+                    title.isBlank() ||
+                    description.isBlank() ||
+                    pdfUri == null
+                ) {
+
+                    Toast.makeText(
+                        context,
+                        "Please fill all fields",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    return@Button
+                }
+
                 repository.uploadNote(
 
                     pdfUri = pdfUri!!,
@@ -257,7 +177,7 @@ fun UploadNotesScreen() {
 
                     subject = subject,
 
-                    department = department,
+                    branch = branch,
 
                     semester = semester,
 
@@ -300,5 +220,5 @@ fun UploadNotesScreen() {
         Spacer(modifier = Modifier.height(20.dp))
 
     }
-
 }
+

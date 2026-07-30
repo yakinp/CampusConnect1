@@ -16,6 +16,159 @@ class NotesRepository {
     private val auth = FirebaseAuth.getInstance()
 
 
+    fun getNotes(
+
+        branch: String,
+
+        semester: String,
+
+        onSuccess: (List<Note>) -> Unit,
+
+        onFailure: (String) -> Unit
+
+    ) {
+
+        db.collection("notes")
+
+            .whereEqualTo("branch", branch)
+
+            .whereEqualTo("semester", semester)
+
+            .get()
+
+            .addOnSuccessListener { result ->
+
+                val notes = result.toObjects(Note::class.java)
+
+                onSuccess(notes)
+
+            }
+
+            .addOnFailureListener {
+
+                onFailure(it.message ?: "Unable to load notes")
+
+            }
+
+    }
+
+
+    fun getNotesBySubject(
+
+        branch: String,
+
+        semester: String,
+
+        subject: String,
+
+        onSuccess: (List<Note>) -> Unit,
+
+        onFailure: (String) -> Unit
+
+    ) {
+
+        db.collection("notes")
+
+            .whereEqualTo("branch", branch)
+
+            .whereEqualTo("semester", semester)
+
+            .whereEqualTo("subject", subject)
+
+            .get()
+
+            .addOnSuccessListener {
+
+                android.util.Log.d(
+                    "NOTES_DEBUG",
+                    "Found ${it.size()} notes"
+                )
+
+                onSuccess(it.toObjects(Note::class.java))
+
+            }
+
+            .addOnFailureListener {
+
+                onFailure(it.message ?: "Unable to load notes")
+
+            }
+
+    }
+
+
+    fun deleteNote(
+
+        note: Note,
+
+        onSuccess: () -> Unit,
+
+        onFailure: (String) -> Unit
+
+    ) {
+
+        db.collection("notes")
+            .document(note.id)
+            .delete()
+            .addOnSuccessListener {
+
+
+
+                storage
+                    .getReferenceFromUrl(note.pdfUrl)
+                    .delete()
+                    .addOnSuccessListener {
+
+                        onSuccess()
+
+                    }
+                    .addOnFailureListener {
+
+                        onFailure(
+                            it.message ?: "Unable to delete PDF"
+                        )
+
+                    }
+
+            }
+            .addOnFailureListener {
+
+                onFailure(
+                    it.message ?: "Unable to delete note"
+                )
+
+            }
+
+    }
+
+
+    fun updateNote(
+
+        note: Note,
+
+        onSuccess: () -> Unit,
+
+        onFailure: (String) -> Unit
+
+    ) {
+
+        db.collection("notes")
+            .document(note.id)
+            .set(note)
+            .addOnSuccessListener {
+
+                onSuccess()
+
+            }
+            .addOnFailureListener {
+
+                onFailure(
+                    it.message ?: "Unable to update note"
+                )
+
+            }
+
+    }
     fun uploadNote(
 
         pdfUri: Uri,
@@ -24,7 +177,7 @@ class NotesRepository {
 
         subject: String,
 
-        department: String,
+        branch: String,
 
         semester: String,
 
@@ -34,12 +187,15 @@ class NotesRepository {
 
         onFailure: (String) -> Unit
 
-    ) {
+    )
+
+
+    {
 
         val noteId = UUID.randomUUID().toString()
 
         val storageRef = storage.reference
-            .child("notes/$department/$semester/$noteId.pdf")
+            .child("notes/$branch/$semester/$noteId.pdf")
 
         storageRef.putFile(pdfUri)
 
@@ -57,7 +213,7 @@ class NotesRepository {
 
                             subject = subject,
 
-                            department = department,
+                            branch = branch,
 
                             semester = semester,
 

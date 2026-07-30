@@ -14,6 +14,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.campusconnect.app.components.ComingSoonDialog
 
 data class AdminItem(
     val title: String,
@@ -24,13 +29,20 @@ data class AdminItem(
 fun AdminDashboardScreen(
     onUploadNotes: () -> Unit,
     onProfile: () -> Unit,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    onUploadTimetable: () -> Unit,
+    onAnnouncements: () -> Unit,
+    onCampusNews: () -> Unit
 ) {
+
+    var showComingSoon by remember { mutableStateOf(false) }
+
+    var featureName by remember { mutableStateOf("") }
 
     val adminItems = listOf(
 
-        AdminItem("Upload Notes", Icons.Default.Upload),
-        AdminItem("Manage Notes", Icons.Default.Edit),
+        AdminItem("Notes Management", Icons.Default.LibraryBooks),
+        AdminItem("Upload News", Icons.Default.Article),
         AdminItem("Upload Timetable", Icons.Default.Schedule),
         AdminItem("Announcements", Icons.Default.Campaign),
         AdminItem("Events", Icons.Default.Event),
@@ -68,8 +80,19 @@ fun AdminDashboardScreen(
 
                         when (item.title) {
 
-                            "Upload Notes" -> {
+
+                            "Notes Management" -> {
                                 onUploadNotes()
+                            }
+
+                            "Upload Timetable" -> {
+
+                                onUploadTimetable()
+
+                            }
+
+                            "Announcements" -> {
+                                onAnnouncements()
                             }
 
                             "Profile" -> {
@@ -78,6 +101,24 @@ fun AdminDashboardScreen(
 
                             "Logout" -> {
                                 onLogout()
+                            }
+
+                            "Upload News" -> {
+                                onCampusNews()
+                            }
+
+                            "Events" -> {
+
+                                featureName = "Events"
+                                showComingSoon = true
+
+                            }
+
+                            "Settings" -> {
+
+                                featureName = "Settings"
+                                showComingSoon = true
+
                             }
 
                         }
@@ -90,6 +131,19 @@ fun AdminDashboardScreen(
         }
 
     }
+    ComingSoonDialog(
+
+        showDialog = showComingSoon,
+
+        featureName = featureName,
+
+        onDismiss = {
+
+            showComingSoon = false
+
+        }
+
+    )
 
 }
 @Composable

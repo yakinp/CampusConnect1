@@ -10,12 +10,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(onTimeout: () -> Unit) {
-
-    LaunchedEffect(Unit) {
-        delay(2500)
-        onTimeout()
-    }
+fun SplashScreen() {
 
     Column(
         modifier = Modifier.fillMaxSize(),

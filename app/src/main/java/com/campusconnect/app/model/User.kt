@@ -8,12 +8,20 @@ data class User(
 
     val email: String = "",
 
+    val role: String = "",
+
     val branch: String = "",
 
-    val year: String = "",
+    val semester: String = "",
 
     val rollNo: String = "",
 
-    val role: String = "student"
+    val phone: String = "",
+
+    val profileCompleted: Boolean = false,
+
+    val photoUrl: String = "",
+
+    val createdAt: Long = System.currentTimeMillis()
 
 )

@@ -8,13 +8,15 @@ data class Note(
 
     val subject: String = "",
 
-    val department: String = "",
+    val branch: String = "",
 
     val semester: String = "",
 
     val description: String = "",
 
     val pdfUrl: String = "",
+
+    val fileName: String = "",
 
     val uploadedBy: String = "",
 

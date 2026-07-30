@@ -1,3 +1,10 @@
 <resources>
+
     <string name="app_name">CampusConnect</string>
+
+    <!-- Firebase Google Web Client ID -->
+    <string name="default_web_client_id">
+        616913436217-dhb9vuda6pelj5k0ofkof3btmh35mfre.apps.googleusercontent.com
+    </string>
+
 </resources>

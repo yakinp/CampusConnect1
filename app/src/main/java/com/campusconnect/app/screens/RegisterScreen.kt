@@ -13,7 +13,13 @@ import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.campusconnect.app.constants.Roles
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.DropdownMenuItem
 
+
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(
     onBackToLogin: () -> Unit
@@ -23,7 +29,25 @@ fun RegisterScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var branch by remember { mutableStateOf("") }
-    var year by remember { mutableStateOf("") }
+    var semester by remember { mutableStateOf("") }
+
+    var branchExpanded by remember { mutableStateOf(false) }
+    var semesterExpanded by remember { mutableStateOf(false) }
+
+    val branches = listOf(
+        "Computer Science & Engineering (CSE)",
+        "Information Technology (IT)",
+        "Artificial Intelligence & Machine Learning (AIML)",
+        "Artificial Intelligence & Data Science (AIDS)",
+        "Electronics & Communication Engineering (ECE)",
+        "Electrical Engineering (EE)",
+        "Mechanical Engineering (ME)",
+        "Civil Engineering (CE)"
+    )
+
+    val semesters = listOf(
+        "1","2","3","4","5","6","7","8"
+    )
     var rollNo by remember { mutableStateOf("") }
 
     val auth = FirebaseAuth.getInstance()
@@ -73,21 +97,105 @@ fun RegisterScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        OutlinedTextField(
-            value = branch,
-            onValueChange = { branch = it },
-            label = { Text("Branch") },
-            modifier = Modifier.fillMaxWidth()
-        )
+        ExposedDropdownMenuBox(
+            expanded = branchExpanded,
+            onExpandedChange = {
+                branchExpanded = !branchExpanded
+            }
+        ) {
+
+            OutlinedTextField(
+                value = branch,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text("Branch") },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = branchExpanded)
+                },
+                modifier = Modifier
+                    .menuAnchor()
+                    .fillMaxWidth()
+            )
+
+            DropdownMenu(
+                expanded = branchExpanded,
+                onDismissRequest = {
+                    branchExpanded = false
+                }
+            ) {
+
+                branches.forEach {
+
+                    DropdownMenuItem(
+                        text = {
+                            Text(it)
+                        },
+                        onClick = {
+
+                            branch = it
+                            branchExpanded = false
+
+                        }
+                    )
+
+                }
+
+            }
+
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        OutlinedTextField(
-            value = year,
-            onValueChange = { year = it },
-            label = { Text("Year") },
-            modifier = Modifier.fillMaxWidth()
-        )
+        ExposedDropdownMenuBox(
+            expanded = semesterExpanded,
+            onExpandedChange = {
+                semesterExpanded = !semesterExpanded
+            }
+        ) {
+
+            OutlinedTextField(
+                value = semester,
+                onValueChange = {},
+                readOnly = true,
+                label = {
+                    Text("Semester")
+                },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(
+                        expanded = semesterExpanded
+                    )
+                },
+                modifier = Modifier
+                    .menuAnchor()
+                    .fillMaxWidth()
+            )
+
+            DropdownMenu(
+                expanded = semesterExpanded,
+                onDismissRequest = {
+                    semesterExpanded = false
+                }
+            ) {
+
+                semesters.forEach {
+
+                    DropdownMenuItem(
+                        text = {
+                            Text(it)
+                        },
+                        onClick = {
+
+                            semester = it
+                            semesterExpanded = false
+
+                        }
+                    )
+
+                }
+
+            }
+
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -102,17 +210,57 @@ fun RegisterScreen(
         Button(
             onClick = {
 
-                auth.createUserWithEmailAndPassword(email, password)
+                Toast.makeText(
+                    context,
+                    "Create Account Clicked",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                auth.createUserWithEmailAndPassword(email.trim(), password)
                     .addOnCompleteListener { task ->
 
                         if (task.isSuccessful) {
 
                             val uid = auth.currentUser!!.uid
+                            auth.currentUser?.sendEmailVerification()
+                                ?.addOnSuccessListener {
+
+                                    Toast.makeText(
+                                        context,
+                                        "Verification email sent. Please check your inbox.",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                }
+                                ?.addOnFailureListener {
+
+                                    Toast.makeText(
+                                        context,
+                                        it.message,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                }
+                            val year = when (semester.toInt()) {
+
+                                1, 2 -> "1"
+
+                                3, 4 -> "2"
+
+                                5, 6 -> "3"
+
+                                7, 8 -> "4"
+
+                                else -> "1"
+
+                            }
 
                             val user = hashMapOf(
+
                                 "name" to name,
                                 "email" to email,
                                 "branch" to branch,
+                                "semester" to semester,
                                 "year" to year,
                                 "rollNo" to rollNo,
                                 "role" to Roles.STUDENT,
@@ -128,7 +276,7 @@ fun RegisterScreen(
 
                                     Toast.makeText(
                                         context,
-                                        "Registration Successful",
+                                        "Registration successful. Please verify your email before logging in.",
                                         Toast.LENGTH_SHORT
                                     ).show()
 
