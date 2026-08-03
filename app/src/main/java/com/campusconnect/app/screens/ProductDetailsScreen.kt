@@ -37,6 +37,7 @@ import com.campusconnect.app.viewmodel.ChatViewModel
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.ExperimentalFoundationApi
+import java.net.URLEncoder
 
 @OptIn(
     ExperimentalMaterial3Api::class,
@@ -260,11 +261,19 @@ fun ProductDetailsScreen(
                     OutlinedButton(
                         onClick = {
 
-                            val buyerUid =
-                                com.google.firebase.auth.FirebaseAuth
-                                    .getInstance()
-                                    .currentUser
-                                    ?.uid ?: return@OutlinedButton
+                            val buyerUid = com.google.firebase.auth.FirebaseAuth
+                                .getInstance()
+                                .currentUser
+                                ?.uid ?: return@OutlinedButton
+
+                            val encodedTitle =
+                                URLEncoder.encode(product!!.title, "UTF-8")
+
+                            val encodedImage =
+                                URLEncoder.encode(
+                                    product!!.imageUrls.firstOrNull() ?: "",
+                                    "UTF-8"
+                                )
 
                             navController.navigate(
                                 "chat/" +
@@ -274,7 +283,9 @@ fun ProductDetailsScreen(
                                         "/" +
                                         product!!.id +
                                         "/" +
-                                        product!!.title
+                                        encodedTitle +
+                                        "/" +
+                                        encodedImage
                             )
 
                         },
