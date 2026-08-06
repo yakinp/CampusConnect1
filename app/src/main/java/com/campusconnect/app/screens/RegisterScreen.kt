@@ -35,14 +35,25 @@ fun RegisterScreen(
     var semesterExpanded by remember { mutableStateOf(false) }
 
     val branches = listOf(
+        // Traditional Branches
+        "Civil Engineering (CE)",
         "Computer Science & Engineering (CSE)",
-        "Information Technology (IT)",
-        "Artificial Intelligence & Machine Learning (AIML)",
-        "Artificial Intelligence & Data Science (AIDS)",
-        "Electronics & Communication Engineering (ECE)",
+        "Computer Technology (CT)",
         "Electrical Engineering (EE)",
+        "Electronics & Communication Engineering (ECE)",
+        "Electronics & Telecommunications Engineering (ETC)",
+        "Information Technology (IT)",
         "Mechanical Engineering (ME)",
-        "Civil Engineering (CE)"
+
+        // Emerging Branches
+        "Artificial Intelligence & Data Science (AIDS)",
+        "Industrial IoT (IIoT)",
+        "Robotics & Artificial Intelligence (RAI)",
+
+        // Rare Branches
+        "Aeronautical Engineering",
+        "Biotechnology",
+        "Chemical Engineering"
     )
 
     val semesters = listOf(
