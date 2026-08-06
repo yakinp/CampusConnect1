@@ -11,7 +11,7 @@ import java.util.Calendar
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.tooling.preview.Preview
 import com.campusconnect.app.screens.StudentSubjectsScreen
-
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun StudentDashboardScreen(
@@ -37,6 +37,8 @@ fun StudentDashboardScreen(
     }
 
     Scaffold(
+
+        containerColor = MaterialTheme.colorScheme.background,
 
         bottomBar = {
 

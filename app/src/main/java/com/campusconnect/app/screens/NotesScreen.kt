@@ -17,6 +17,7 @@ import com.campusconnect.app.model.Note
 import com.campusconnect.app.viewmodel.AuthViewModel
 import com.campusconnect.app.viewmodel.NotesViewModel
 import com.campusconnect.app.components.NoteCard
+import androidx.compose.foundation.background
 
 @Composable
 fun NotesScreen() {
@@ -32,45 +33,7 @@ fun NotesScreen() {
 
     val notes = notesViewModel.notes
 
-    LaunchedEffect(Unit) {
 
-        val uid = authViewModel.getCurrentUser()?.uid
-
-        if (uid == null) {
-            isLoading = false
-            return@LaunchedEffect
-        }
-
-        authViewModel.getStudentDetails(
-
-            uid,
-
-            onSuccess = { branch, semester ->
-
-                notesViewModel.loadNotes(
-
-                    branch = branch,
-                    semester = semester,
-
-                    onFailure = {
-                        isLoading = false
-                    }
-
-                )
-
-                isLoading = false
-
-            },
-
-            onFailure = {
-
-                isLoading = false
-
-            }
-
-        )
-
-    }
 
     LaunchedEffect(Unit) {
 
@@ -158,7 +121,9 @@ fun NotesScreen() {
     }
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
     ) {
 
         if (isLoading) {
@@ -177,8 +142,9 @@ fun NotesScreen() {
                 ) {
 
                     Text(
-                        text = "No Notes Available",
-                        style = MaterialTheme.typography.headlineSmall
+                        text = "📚 No Notes Available",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                 }
@@ -186,9 +152,12 @@ fun NotesScreen() {
             } else {
 
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp)
-                ) {
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.background),
+                    contentPadding = PaddingValues(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ){
 
                     items(notes) { note ->
 

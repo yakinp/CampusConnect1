@@ -3,14 +3,16 @@ package com.campusconnect.app.screens
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.campusconnect.app.components.NoteCard
@@ -28,15 +30,9 @@ fun StudentSubjectNotesScreen(
 ) {
 
     val context = LocalContext.current
-
     val notesViewModel: NotesViewModel = viewModel()
 
     LaunchedEffect(Unit) {
-
-        android.util.Log.d(
-            "StudentNotes",
-            "branch=$branch semester=$semester subject=$subject"
-        )
 
         notesViewModel.loadNotesBySubject(
 
@@ -64,7 +60,8 @@ fun StudentSubjectNotesScreen(
 
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .background(MaterialTheme.colorScheme.background)
+            .padding(20.dp)
 
     ) {
 
@@ -72,54 +69,104 @@ fun StudentSubjectNotesScreen(
 
             text = subject,
 
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.headlineLarge,
+
+            fontWeight = FontWeight.Bold,
+
+            color = MaterialTheme.colorScheme.onBackground
 
         )
-        Text("Branch: $branch")
-        Text("Semester: $semester")
-        Text("Subject: $subject")
-        Text("Notes Loaded: ${notesViewModel.notes.size}")
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
-        LazyColumn {
+        Text(
+            text = "$branch • Semester $semester",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
 
-            items(notesViewModel.notes) { note ->
+        Spacer(modifier = Modifier.height(24.dp))
 
-                NoteCard(
+        if (notesViewModel.notes.isEmpty()) {
 
-                    note = note,
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
 
-                    onOpenPdf = {
+                Text(
+                    text = "📚 No notes available",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
-                        val intent = Intent(
-                            Intent.ACTION_VIEW,
-                            Uri.parse(note.pdfUrl)
-                        ).apply {
-                            setDataAndType(
-                                Uri.parse(note.pdfUrl),
-                                "application/pdf"
-                            )
-                        }
+            }
 
-                        val chooser = Intent.createChooser(
-                            intent,
-                            "Open PDF with"
+        } else {
+
+            LazyColumn(
+
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+
+            ) {
+
+                items(notesViewModel.notes) { note ->
+
+                    Card(
+
+                        shape = RoundedCornerShape(24.dp),
+
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        ),
+
+                        elevation = CardDefaults.cardElevation(8.dp)
+
+                    ) {
+
+                        NoteCard(
+
+                            note = note,
+
+                            onOpenPdf = {
+
+                                val intent = Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse(note.pdfUrl)
+                                ).apply {
+
+                                    setDataAndType(
+                                        Uri.parse(note.pdfUrl),
+                                        "application/pdf"
+                                    )
+
+                                }
+
+                                val chooser = Intent.createChooser(
+                                    intent,
+                                    "Open PDF with"
+                                )
+
+                                try {
+
+                                    context.startActivity(chooser)
+
+                                } catch (e: Exception) {
+
+                                    Toast.makeText(
+                                        context,
+                                        "No PDF viewer found.",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                }
+
+                            }
+
                         )
-
-                        try {
-                            context.startActivity(chooser)
-                        } catch (e: Exception) {
-                            Toast.makeText(
-                                context,
-                                "No PDF viewer found.",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
 
                     }
 
-                )
+                }
 
             }
 

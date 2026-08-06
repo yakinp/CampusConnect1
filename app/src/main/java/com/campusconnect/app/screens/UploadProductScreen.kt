@@ -22,6 +22,9 @@ import com.campusconnect.app.viewmodel.MarketplaceViewModel
 import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.background
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,6 +97,7 @@ fun UploadProductScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
@@ -111,7 +115,13 @@ fun UploadProductScreen(
                 imagePicker.launch("image/*")
 
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+            shape = RoundedCornerShape(18.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
         ) {
 
             Icon(
@@ -132,9 +142,16 @@ fun UploadProductScreen(
                 items(selectedImages) { image ->
 
                     Card(
-                        modifier = Modifier
-                            .padding(end = 8.dp)
-                            .size(120.dp)
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(20.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ),
+                        border = BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+                        ),
+                        elevation = CardDefaults.cardElevation(3.dp)
                     ) {
 
                         Column {
@@ -320,11 +337,13 @@ fun UploadProductScreen(
 
             Switch(
                 checked = showPhone,
-                onCheckedChange = {
+                onCheckedChange = { showPhone = it },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = MaterialTheme.colorScheme.primary,
+                    checkedTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                )
 
-                    showPhone = it
 
-                }
             )
 
         }
@@ -402,7 +421,13 @@ fun UploadProductScreen(
                 )
 
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(58.dp),
+            shape = RoundedCornerShape(18.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            ),
             enabled = !loading
         ) {
 

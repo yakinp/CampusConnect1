@@ -1,7 +1,10 @@
 package com.campusconnect.app.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -13,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.campusconnect.app.theme.*
 
 @Composable
 fun HomeCard(
@@ -21,42 +25,91 @@ fun HomeCard(
     onClick: () -> Unit
 ) {
 
+    val accentColor = when (title) {
+        "Notes" -> NotesBlue
+        "Timetable" -> TimetableOrange
+        "Marketplace" -> MarketGreen
+        "Events" -> EventsPurple
+        "Rent" -> RentTeal
+        "Notices" -> NoticeRed
+        "Lost & Found" -> LostYellow
+        else -> MaterialTheme.colorScheme.primary
+    }
+
+    val subtitle = when (title) {
+        "Notes" -> "Study Material"
+        "Timetable" -> "Today's Classes"
+        "Marketplace" -> "Buy & Sell"
+        "Events" -> "Campus Events"
+        "Rent" -> "Rooms Nearby"
+        "Notices" -> "Latest Updates"
+        "Lost & Found" -> "Find Items"
+        else -> ""
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(140.dp)
-            .clickable {
-                onClick()
-            },
+            .height(135.dp)
+            .clickable { onClick() },
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Card
+        ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 8.dp
+            defaultElevation = 5.dp
         )
     ) {
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
-
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-
+                .border(
+                    1.dp,
+                    Border.copy(alpha = 0.18f),
+                    RoundedCornerShape(28.dp)
+                )
+                .padding(18.dp),
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
 
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                modifier = Modifier.size(42.dp),
-                tint = MaterialTheme.colorScheme.primary
-            )
+            Box(
+                modifier = Modifier
+                    .size(52.dp)
+                    .background(
+                        accentColor.copy(alpha = 0.16f),
+                        RoundedCornerShape(16.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
 
-            Spacer(modifier = Modifier.height(12.dp))
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = accentColor,
+                    modifier = Modifier.size(26.dp)
+                )
 
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
+            }
+
+            Column {
+
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = White,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Gray
+                )
+
+            }
 
         }
 

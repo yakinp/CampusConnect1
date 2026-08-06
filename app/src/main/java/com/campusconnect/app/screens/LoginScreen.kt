@@ -15,6 +15,12 @@ import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material.icons.Icons
 
 
 
@@ -61,30 +67,57 @@ fun LoginScreen(
         verticalArrangement = Arrangement.Center
     ) {
 
-        Text(
-            text = "CampusConnect",
-            style = MaterialTheme.typography.headlineMedium
+        Icon(
+            imageVector = Icons.Default.AccountCircle,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(70.dp)
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = "CampusConnect",
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(6.dp))
+
+        Text(
+            text = "Your Campus, Connected.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(36.dp))
 
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") },
             modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            label = { Text("Email") },
+            leadingIcon = {
+                Icon(Icons.Default.Email, contentDescription = null)
+            },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
             )
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
             modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            label = { Text("Password") },
+
+            leadingIcon = {
+                Icon(Icons.Default.Lock, contentDescription = null)
+            },
 
             visualTransformation =
                 if (passwordVisible)
@@ -99,22 +132,29 @@ fun LoginScreen(
                         passwordVisible = !passwordVisible
                     }
                 ) {
+
                     Text(
                         if (passwordVisible)
                             "Hide"
                         else
                             "Show"
                     )
+
                 }
 
             }
 
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            modifier = Modifier.fillMaxWidth(),
+
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+
+            shape = RoundedCornerShape(18.dp),
 
             onClick = {
 
@@ -200,24 +240,57 @@ fun LoginScreen(
 
         ) {
 
-            Text("Login")
+            Text(
+                text = "Login",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
 
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
-        Text(
-            text = "────────  OR  ────────"
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
 
-        Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider(
+                modifier = Modifier.weight(1f)
+            )
+
+            Text(
+                text = "  OR  ",
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.weight(1f)
+            )
+
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
 
         OutlinedButton(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+
+            shape = RoundedCornerShape(18.dp),
+
             onClick = {
-                // Google Sign-In (next step)
+                // Google Sign-In
             }
+
         ) {
+
+            Icon(
+                imageVector = Icons.Default.AccountCircle,
+                contentDescription = null
+            )
+
+            Spacer(modifier = Modifier.width(10.dp))
 
             Text("Continue with Google")
 
@@ -226,13 +299,22 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         TextButton(
+            onClick = {
+                // Forgot Password
+            }
+        ) {
+
+            Text("Forgot Password?")
+
+        }
+
+        TextButton(
             onClick = onRegisterClick
         ) {
 
             Text("Create Account")
 
         }
-
     }
 
 }

@@ -20,6 +20,14 @@ import kotlinx.coroutines.launch
 import coil.compose.AsyncImage
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,11 +88,24 @@ fun ChatScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .imePadding()
             .padding(16.dp)
     ) {
 
         Card(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            border = BorderStroke(
+                1.dp,
+                MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            ),
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 2.dp
+            )
         ) {
             Row(
                 modifier = Modifier.padding(12.dp),
@@ -94,7 +115,7 @@ fun ChatScreen(
                 AsyncImage(
                     model = productImage,
                     contentDescription = productTitle,
-                    modifier = Modifier.size(70.dp)
+                    modifier = Modifier.size(52.dp)
                 )
 
                 Spacer(modifier = Modifier.width(12.dp))
@@ -103,13 +124,18 @@ fun ChatScreen(
 
                     Text(
                         text = "Regarding",
-                        style = MaterialTheme.typography.labelSmall
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     Text(
                         text = productTitle,
-                        style = MaterialTheme.typography.titleMedium
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1
                     )
+
+
                 }
             }
         }
@@ -147,17 +173,22 @@ fun ChatScreen(
                             ),
                         shape = MaterialTheme.shapes.large,
                         colors = CardDefaults.cardColors(
+
                             containerColor =
                                 if (message.senderUid == currentUid)
-                                    MaterialTheme.colorScheme.primaryContainer
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
                                 else
-                                    MaterialTheme.colorScheme.surfaceVariant
+                                    MaterialTheme.colorScheme.surface
+
                         )
                     ) {
                         Column(
-                            modifier = Modifier.padding(12.dp)
+                            modifier = Modifier.padding(10.dp)
                         ) {
-                            Text(text = message.message)
+                            Text(
+                                text = message.message,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
 
                             Spacer(modifier = Modifier.height(4.dp))
 
@@ -166,7 +197,8 @@ fun ChatScreen(
                                     "hh:mm a",
                                     Locale.getDefault()
                                 ).format(Date(message.timestamp)),
-                                style = MaterialTheme.typography.labelSmall
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -177,6 +209,8 @@ fun ChatScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
                 .padding(top = 8.dp),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
         ) {
@@ -185,33 +219,80 @@ fun ChatScreen(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.weight(1f),
+
                 placeholder = {
-                    Text("Type a message...")
+                    Text(
+                        "Type a message...",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 },
+
+                textStyle = LocalTextStyle.current.copy(
+                    color = MaterialTheme.colorScheme.onSurface
+                ),
+
                 singleLine = true,
-                shape = MaterialTheme.shapes.extraLarge
+
+                shape = RoundedCornerShape(24.dp),
+
+                colors = OutlinedTextFieldDefaults.colors(
+
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+
+                    cursorColor = MaterialTheme.colorScheme.primary,
+
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+
+                    focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+
+                    unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             )
 
             Spacer(modifier = Modifier.width(8.dp))
 
             FloatingActionButton(
+
+                containerColor = MaterialTheme.colorScheme.primary,
+
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+
                 onClick = {
 
                     if (text.isBlank()) return@FloatingActionButton
 
                     viewModel.sendMessage(
+
                         Message(
+
                             messageId = UUID.randomUUID().toString(),
+
                             senderUid = FirebaseAuth.getInstance().currentUser?.uid ?: "",
+
                             message = text,
+
                             timestamp = System.currentTimeMillis()
+
                         )
+
                     )
 
                     text = ""
+
                 }
+
             ) {
+
                 Text("➤")
+
             }
         }
 
