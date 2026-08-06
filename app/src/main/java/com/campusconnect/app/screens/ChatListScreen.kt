@@ -12,7 +12,6 @@ import com.campusconnect.app.model.Chat
 import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.AssistChip
-import coil.compose.AsyncImage
 import androidx.compose.ui.Alignment
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -27,6 +26,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Image
+
 
 @Composable
 fun ChatListScreen(
@@ -61,6 +62,8 @@ fun ChatListScreen(
             var showMenu by remember { mutableStateOf(false) }
             var showDeleteDialog by remember { mutableStateOf(false) }
 
+            android.util.Log.d("CHAT_IMAGE", "<${chat.productImage}>")
+
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -76,11 +79,10 @@ fun ChatListScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
 
-                    AsyncImage(
-                        model = chat.productImage,
-                        contentDescription = chat.productTitle,
-                        modifier = Modifier
-                            .size(60.dp)
+                    Icon(
+                        imageVector = Icons.Default.Image,
+                        contentDescription = null,
+                        modifier = Modifier.size(60.dp)
                     )
 
                     Spacer(modifier = Modifier.width(12.dp))

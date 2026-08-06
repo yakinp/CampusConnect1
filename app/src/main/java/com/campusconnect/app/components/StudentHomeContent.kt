@@ -392,6 +392,7 @@ fun StudentHomeContent(
                             "Notices",
                             "Lost & Found" -> {
 
+
                                 featureName = item.title
                                 showComingSoon = true
 
@@ -582,91 +583,100 @@ fun StudentHomeContent(
 
     }
 
-    if (showNewsBottomSheet && selectedNews != null) {
 
-        ModalBottomSheet(
-            onDismissRequest = {
-                showBottomSheet = false
-            }
-        ) {
+        if (showNewsBottomSheet) {
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.8f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
+            val news = selectedNews ?: return
+
+            ModalBottomSheet(
+                onDismissRequest = {
+                    showNewsBottomSheet = false
+                    selectedNews = null
+                }
             ) {
 
-                Text(
-                    text = selectedNews!!.title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.8f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
+                ) {
 
-                Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = news.title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
 
-                Text(
-                    text = "👤 ${selectedNews!!.createdBy}"
-                )
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "👤 ${news.createdBy}"
+                    )
 
-                val annotatedText = buildAnnotatedString {
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                    val regex = Regex("""https?://\S+""")
-                    var lastIndex = 0
+                    val annotatedText = buildAnnotatedString {
 
-                    regex.findAll(selectedNews!!.description).forEach { match ->
+                        val regex = Regex("""https?://\S+""")
+                        var lastIndex = 0
 
-                        append(selectedNews!!.description.substring(lastIndex, match.range.first))
+                        regex.findAll(news.description).forEach { match ->
 
-                        pushStringAnnotation(
-                            tag = "URL",
-                            annotation = match.value
-                        )
-
-                        withStyle(
-                            style = SpanStyle(
-                                color = MaterialTheme.colorScheme.primary,
-                                textDecoration = TextDecoration.Underline
+                            append(
+                                selectedNews!!.description.substring(
+                                    lastIndex,
+                                    match.range.first
+                                )
                             )
-                        ) {
-                            append(match.value)
+
+                            pushStringAnnotation(
+                                tag = "URL",
+                                annotation = match.value
+                            )
+
+                            withStyle(
+                                style = SpanStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textDecoration = TextDecoration.Underline
+                                )
+                            ) {
+                                append(match.value)
+                            }
+
+                            pop()
+
+                            lastIndex = match.range.last + 1
                         }
 
-                        pop()
-
-                        lastIndex = match.range.last + 1
+                        append(news.description.substring(lastIndex))
                     }
 
-                    append(selectedNews!!.description.substring(lastIndex))
+                    ClickableText(
+                        text = annotatedText,
+                        onClick = { offset ->
+
+                            annotatedText.getStringAnnotations(
+                                tag = "URL",
+                                start = offset,
+                                end = offset
+                            ).firstOrNull()?.let {
+
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(it.item))
+                                )
+
+                            }
+
+                        }
+                    )
+
                 }
-
-                ClickableText(
-                    text = annotatedText,
-                    onClick = { offset ->
-
-                        annotatedText.getStringAnnotations(
-                            tag = "URL",
-                            start = offset,
-                            end = offset
-                        ).firstOrNull()?.let {
-
-                            context.startActivity(
-                                Intent(Intent.ACTION_VIEW, Uri.parse(it.item))
-                            )
-
-                        }
-
-                    }
-                )
 
             }
 
         }
-
-    }
 
     ComingSoonDialog(
 
@@ -681,5 +691,4 @@ fun StudentHomeContent(
         }
 
     )
-
 }

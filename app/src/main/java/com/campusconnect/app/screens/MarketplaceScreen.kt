@@ -44,8 +44,7 @@ fun MarketplaceScreen(
     onSellProduct: () -> Unit,
     onProductClick: (MarketplaceItem) -> Unit,
     viewModel: MarketplaceViewModel = viewModel()
-)
-{
+) {
 
     val products by viewModel.products.collectAsState()
     val sellerProducts by viewModel.sellerProducts.collectAsState()
@@ -105,7 +104,9 @@ fun MarketplaceScreen(
     ) { paddingValues ->
 
         Column(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
         ) {
 
             TabRow(
@@ -153,258 +154,260 @@ fun MarketplaceScreen(
                 state = pagerState,
                 modifier = Modifier.fillMaxSize()
             ) { page ->
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                )
+                {
 
-                when (page) {
+                    when (page) {
 
-                    0 -> {
+                        0 -> {
 
-                        Column(
+                            Column(
 
-                            modifier = Modifier
+                                modifier = Modifier
 
-                                .padding(paddingValues)
+                                    .fillMaxSize()
 
-                                .fillMaxSize()
+                                    .padding(16.dp)
 
-                                .padding(16.dp)
+                            ) {
 
-                        ) {
+                                OutlinedTextField(
 
-                            OutlinedTextField(
+                                    value = searchQuery,
 
-                                value = searchQuery,
+                                    onValueChange = {
 
-                                onValueChange = {
+                                        searchQuery = it
 
-                                    searchQuery = it
+                                        viewModel.searchProducts(it)
 
-                                    viewModel.searchProducts(it)
+                                    },
 
-                                },
+                                    modifier = Modifier.fillMaxWidth(),
 
-                                modifier = Modifier.fillMaxWidth(),
+                                    leadingIcon = {
 
-                                leadingIcon = {
+                                        Icon(
 
-                                    Icon(
+                                            Icons.Default.Search,
 
-                                        Icons.Default.Search,
+                                            contentDescription = null
 
-                                        contentDescription = null
+                                        )
 
+                                    },
+
+                                    label = {
+
+                                        Text("Search products")
+
+                                    }
+
+                                )
+
+                                Spacer(modifier = Modifier.height(16.dp))
+                                if (loading) {
+
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = androidx.compose.ui.Alignment.Center
+                                    ) {
+
+                                        CircularProgressIndicator()
+
+                                    }
+
+                                } else {
+
+                                    LazyColumn(
+                                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                                    ) {
+
+                                        items(products) { product ->
+
+                                            Card(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                onClick = {
+                                                    onProductClick(product)
+                                                }
+                                            ) {
+
+                                                Column(
+                                                    modifier = Modifier.padding(16.dp)
+                                                ) {
+
+                                                    if (product.imageUrls.isNotEmpty()) {
+
+                                                        AsyncImage(
+                                                            model = product.imageUrls.first(),
+                                                            contentDescription = product.title,
+                                                            modifier = Modifier
+                                                                .fillMaxWidth()
+                                                                .height(180.dp)
+                                                        )
+
+                                                        Spacer(modifier = Modifier.height(12.dp))
+                                                    }
+
+                                                    Row(
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        horizontalArrangement = Arrangement.SpaceBetween
+                                                    ) {
+
+                                                        AssistChip(
+                                                            onClick = {},
+                                                            label = {
+                                                                Text(product.category)
+                                                            }
+                                                        )
+
+                                                        AssistChip(
+                                                            onClick = {},
+                                                            label = {
+                                                                Text(
+                                                                    if (product.sold)
+                                                                        "Sold"
+                                                                    else
+                                                                        "Available"
+                                                                )
+                                                            }
+                                                        )
+                                                    }
+
+                                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                                    Text(
+                                                        text = product.title,
+                                                        style = MaterialTheme.typography.titleLarge
+                                                    )
+
+                                                    Spacer(modifier = Modifier.height(6.dp))
+
+                                                    Text(
+                                                        text = "₹ ${product.price}",
+                                                        style = MaterialTheme.typography.headlineSmall,
+                                                        color = MaterialTheme.colorScheme.primary
+                                                    )
+
+                                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                                    Text(
+                                                        text = product.description,
+                                                        maxLines = 2,
+                                                        style = MaterialTheme.typography.bodyMedium
+                                                    )
+
+                                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                                    HorizontalDivider()
+
+                                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                                    Text(
+                                                        text = "Seller: ${product.sellerName}"
+                                                    )
+
+                                                    Text(
+                                                        text = "${product.department} • Semester ${product.semester}"
+                                                    )
+
+                                                }
+
+                                            }
+
+                                        }
+
+                                    }
+                                    if (!loading && products.isEmpty()) {
+
+                                        Box(
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+
+                                            Column(
+                                                horizontalAlignment = Alignment.CenterHorizontally
+                                            ) {
+
+                                                Text(
+                                                    text = "📦",
+                                                    style = MaterialTheme.typography.displayMedium
+                                                )
+
+                                                Spacer(modifier = Modifier.height(12.dp))
+
+                                                Text(
+                                                    text = "No Products Found",
+                                                    style = MaterialTheme.typography.titleLarge
+                                                )
+
+                                                Text(
+                                                    text = "Be the first student to sell something!"
+                                                )
+
+                                            }
+
+                                        }
+
+                                    }
+                                }
+                            }
+
+                        }
+
+                        1 -> {
+
+                            ChatListScreen(
+                                chats = chats,
+                                onChatClick = { chat ->
+
+                                    navController.navigate(
+                                        "chat/" +
+                                                chat.buyerUid +
+                                                "/" +
+                                                chat.sellerUid +
+                                                "/" +
+                                                chat.productId +
+                                                "/" +
+                                                URLEncoder.encode(chat.productTitle, "UTF-8") +
+                                                "/" +
+                                                URLEncoder.encode(chat.productImage, "UTF-8")
                                     )
 
                                 },
+                                onDeleteChat = { chatId ->
+                                    chatViewModel.deleteChat(chatId)
+                                }
 
-                                label = {
+                            )
 
-                                    Text("Search products")
+                        }
+
+                        2 -> {
+
+                            MyListingsScreen(
+
+                                products = sellerProducts,
+
+                                onProductClick = { product ->
+
+                                    navController.navigate(
+                                        "product_details/${product.id}"
+                                    )
 
                                 }
 
                             )
 
-                            Spacer(modifier = Modifier.height(16.dp))
-                            if (loading) {
-
-                                Box(
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentAlignment = androidx.compose.ui.Alignment.Center
-                                ) {
-
-                                    CircularProgressIndicator()
-
-                                }
-
-                            } else {
-
-                                LazyColumn(
-                                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-
-                                    items(products) { product ->
-
-                                        Card(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            onClick = {
-                                                onProductClick(product)
-                                            }
-                                        ) {
-
-                                            Column(
-                                                modifier = Modifier.padding(16.dp)
-                                            ) {
-
-                                                if (product.imageUrls.isNotEmpty()) {
-
-                                                    AsyncImage(
-                                                        model = product.imageUrls.first(),
-                                                        contentDescription = product.title,
-                                                        modifier = Modifier
-                                                            .fillMaxWidth()
-                                                            .height(180.dp)
-                                                    )
-
-                                                    Spacer(modifier = Modifier.height(12.dp))
-                                                }
-
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween
-                                                ) {
-
-                                                    AssistChip(
-                                                        onClick = {},
-                                                        label = {
-                                                            Text(product.category)
-                                                        }
-                                                    )
-
-                                                    AssistChip(
-                                                        onClick = {},
-                                                        label = {
-                                                            Text(
-                                                                if (product.sold)
-                                                                    "Sold"
-                                                                else
-                                                                    "Available"
-                                                            )
-                                                        }
-                                                    )
-                                                }
-
-                                                Spacer(modifier = Modifier.height(12.dp))
-
-                                                Text(
-                                                    text = product.title,
-                                                    style = MaterialTheme.typography.titleLarge
-                                                )
-
-                                                Spacer(modifier = Modifier.height(6.dp))
-
-                                                Text(
-                                                    text = "₹ ${product.price}",
-                                                    style = MaterialTheme.typography.headlineSmall,
-                                                    color = MaterialTheme.colorScheme.primary
-                                                )
-
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                Text(
-                                                    text = product.description,
-                                                    maxLines = 2,
-                                                    style = MaterialTheme.typography.bodyMedium
-                                                )
-
-                                                Spacer(modifier = Modifier.height(12.dp))
-
-                                                HorizontalDivider()
-
-                                                Spacer(modifier = Modifier.height(12.dp))
-
-                                                Text(
-                                                    text = "Seller: ${product.sellerName}"
-                                                )
-
-                                                Text(
-                                                    text = "${product.department} • Semester ${product.semester}"
-                                                )
-
-                                            }
-
-                                        }
-
-                                    }
-
-                                }
-                                if (!loading && products.isEmpty()) {
-
-                                    Box(
-                                        modifier = Modifier.fillMaxSize(),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-
-                                        Column(
-                                            horizontalAlignment = Alignment.CenterHorizontally
-                                        ) {
-
-                                            Text(
-                                                text = "📦",
-                                                style = MaterialTheme.typography.displayMedium
-                                            )
-
-                                            Spacer(modifier = Modifier.height(12.dp))
-
-                                            Text(
-                                                text = "No Products Found",
-                                                style = MaterialTheme.typography.titleLarge
-                                            )
-
-                                            Text(
-                                                text = "Be the first student to sell something!"
-                                            )
-
-                                        }
-
-                                    }
-
-                                }
-                            }
                         }
-
-                    }
-
-                    1 -> {
-
-                        ChatListScreen(
-                            chats = chats,
-                            onChatClick = { chat ->
-
-                                navController.navigate(
-                                    "chat/" +
-                                            chat.buyerUid +
-                                            "/" +
-                                            chat.sellerUid +
-                                            "/" +
-                                            chat.productId +
-                                            "/" +
-                                            URLEncoder.encode(chat.productTitle, "UTF-8") +
-                                            "/" +
-                                            URLEncoder.encode(chat.productImage, "UTF-8")
-                                )
-
-                            },
-                            onDeleteChat = { chatId ->
-                                chatViewModel.deleteChat(chatId)
-                            }
-
-                        )
-
-                    }
-                    2 -> {
-
-                        MyListingsScreen(
-
-                            products = sellerProducts,
-
-                            onProductClick = { product ->
-
-                                navController.navigate(
-                                    "product_details/${product.id}"
-                                )
-
-                            }
-
-                        )
 
                     }
 
                 }
 
             }
-
         }
-
-
     }
 }

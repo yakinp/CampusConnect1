@@ -274,6 +274,34 @@ fun ProductDetailsScreen(
                                     product!!.imageUrls.firstOrNull() ?: "",
                                     "UTF-8"
                                 )
+                            android.util.Log.d(
+                                "PRODUCT_IMAGE",
+                                product!!.imageUrls.firstOrNull() ?: ""
+                            )
+
+                            android.util.Log.d(
+                                "ENCODED_IMAGE",
+                                encodedImage
+                            )
+                            android.util.Log.d(
+                                "CHAT_DEBUG",
+                                "Image before navigate = ${product!!.imageUrls.firstOrNull()}"
+                            )
+
+                            android.util.Log.d(
+                                "CHAT_DEBUG",
+                                "Original = ${product!!.imageUrls.firstOrNull()}"
+                            )
+
+
+                            android.util.Log.d(
+                                "CHAT_DEBUG",
+                                "Encoded = $encodedImage"
+                            )
+
+                            val image = product!!.imageUrls.firstOrNull() ?: ""
+
+                            android.util.Log.d("FINAL_IMAGE", image)
 
                             navController.navigate(
                                 "chat/" +

@@ -50,8 +50,8 @@ fun HomeCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(135.dp)
-            .clickable { onClick() },
+            .height(135.dp),
+        onClick = onClick,
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(
             containerColor = Card

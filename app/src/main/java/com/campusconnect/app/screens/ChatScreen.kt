@@ -16,10 +16,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.foundation.lazy.rememberLazyListState
-import kotlinx.coroutines.launch
-import coil.compose.AsyncImage
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.LocalTextStyle
@@ -27,6 +25,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.material.icons.Icons
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,6 +47,7 @@ fun ChatScreen(
 ) {
 
     var text by remember { mutableStateOf("") }
+    android.util.Log.d("CHAT_RECEIVED_IMAGE", productImage)
     var selectedMessage by remember { mutableStateOf<Message?>(null) }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -69,6 +69,7 @@ fun ChatScreen(
 
     LaunchedEffect(Unit) {
 
+        android.util.Log.d("CHAT_DEBUG", "Image = $productImage")
         viewModel.createOrOpenChat(
 
             buyerUid,
@@ -111,10 +112,14 @@ fun ChatScreen(
                 modifier = Modifier.padding(12.dp),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
             ) {
+                android.util.Log.d(
+                    "CHAT_DEBUG",
+                    "Received = $productImage"
+                )
 
-                AsyncImage(
-                    model = productImage,
-                    contentDescription = productTitle,
+                Icon(
+                    imageVector = Icons.Default.Image,
+                    contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )
 

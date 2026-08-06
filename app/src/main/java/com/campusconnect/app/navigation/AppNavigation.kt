@@ -519,6 +519,11 @@ fun AppNavigation() {
                 "UTF-8"
             )
 
+            android.util.Log.d(
+                "CHAT_DEBUG",
+                "Decoded = $productImage"
+            )
+
             ChatScreen(
                 buyerUid = buyerUid,
                 sellerUid = sellerUid,
