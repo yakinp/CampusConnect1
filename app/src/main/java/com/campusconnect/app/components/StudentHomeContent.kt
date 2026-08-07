@@ -279,7 +279,7 @@ fun StudentHomeContent(
                                             fontWeight = FontWeight.Bold
                                         )
                                     ) {
-                                        append("Camp")
+                                        append("Campy")
                                     }
 
                                     withStyle(

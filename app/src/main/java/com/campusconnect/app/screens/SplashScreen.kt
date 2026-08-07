@@ -173,7 +173,7 @@ fun SplashScreen() {
                             fontWeight = FontWeight.ExtraBold
                         )
                     ) {
-                        append("Camp")
+                        append("Campy")
                     }
 
                     withStyle(

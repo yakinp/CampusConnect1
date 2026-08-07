@@ -79,7 +79,7 @@ fun LoginScreenV2(
                 text = buildAnnotatedString {
 
                     withStyle(SpanStyle(color = Color.White)) {
-                        append("Camp")
+                        append("Campy")
                     }
 
                     withStyle(
