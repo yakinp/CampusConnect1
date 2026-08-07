@@ -33,18 +33,16 @@ import com.campusconnect.app.screens.AdminCampusNewsScreen
 
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    startDestination: String
+) {
 
     val navController = rememberNavController()
     val auth = FirebaseAuth.getInstance()
 
     NavHost(
         navController = navController,
-        startDestination = if (auth.currentUser == null) {
-            "login"
-        } else {
-            "check_role"
-        }
+        startDestination = startDestination
     ) {
 
 

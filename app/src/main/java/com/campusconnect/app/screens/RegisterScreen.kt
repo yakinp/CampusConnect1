@@ -369,21 +369,41 @@ fun RegisterScreen(
         Button(
             onClick = {
 
+                if (
+                    name.isBlank() ||
+                    email.isBlank() ||
+                    password.isBlank() ||
+                    branch.isBlank() ||
+                    semester.isBlank() ||
+                    rollNo.isBlank()
+                ) {
 
+                    Toast.makeText(
+                        context,
+                        "Please fill all fields.",
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-                auth.createUserWithEmailAndPassword(email.trim(), password)
+                    return@Button
+
+                }
+
+                auth.createUserWithEmailAndPassword(
+                    email.trim(),
+                    password
+                )
                     .addOnCompleteListener { task ->
 
                         if (task.isSuccessful) {
 
                             val uid = auth.currentUser!!.uid
                             auth.currentUser?.sendEmailVerification()
-                                ?.addOnFailureListener {
+                                ?.addOnSuccessListener {
 
                                     Toast.makeText(
                                         context,
-                                        it.message,
-                                        Toast.LENGTH_LONG
+                                        "Verification email sent successfully.",
+                                        Toast.LENGTH_SHORT
                                     ).show()
 
                                 }
@@ -391,7 +411,7 @@ fun RegisterScreen(
 
                                     Toast.makeText(
                                         context,
-                                        it.message,
+                                        it.message ?: "Failed to send verification email.",
                                         Toast.LENGTH_LONG
                                     ).show()
 

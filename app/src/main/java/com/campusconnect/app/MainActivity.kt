@@ -12,7 +12,8 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.campusconnect.app.navigation.AppNavigation
 import com.campusconnect.app.screens.SplashScreen
 import com.campusconnect.app.theme.CampusConnectTheme
-import kotlinx.coroutines.delay
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : ComponentActivity() {
 
@@ -47,15 +48,74 @@ class MainActivity : ComponentActivity() {
                     mutableStateOf(true)
                 }
 
+                var startDestination by remember {
+                    mutableStateOf("login")
+                }
+
                 LaunchedEffect(Unit) {
-                    delay(2500)
-                    showSplash = false
+
+                    val startTime = System.currentTimeMillis()
+
+                    fun finishSplash(destination: String) {
+
+                        val elapsed = System.currentTimeMillis() - startTime
+                        val remaining = 2500L - elapsed
+
+                        if (remaining > 0) {
+                            window.decorView.postDelayed({
+                                startDestination = destination
+                                showSplash = false
+                            }, remaining)
+                        } else {
+                            startDestination = destination
+                            showSplash = false
+                        }
+                    }
+
+                    val uid = FirebaseAuth.getInstance().currentUser?.uid
+
+                    if (uid == null) {
+
+                        finishSplash("login")
+
+                    } else {
+
+                        FirebaseFirestore.getInstance()
+                            .collection("users")
+                            .document(uid)
+                            .get()
+                            .addOnSuccessListener { document ->
+
+                                val destination = when (document.getString("role")) {
+                                    "student" -> "student_dashboard"
+                                    "admin" -> "admin_dashboard"
+                                    "super_admin" -> "super_admin_dashboard"
+                                    else -> "login"
+                                }
+
+                                finishSplash(destination)
+
+                            }
+                            .addOnFailureListener {
+
+                                finishSplash("login")
+
+                            }
+
+                    }
+
                 }
 
                 if (showSplash) {
+
                     SplashScreen()
+
                 } else {
-                    AppNavigation()
+
+                    AppNavigation(
+                        startDestination = startDestination
+                    )
+
                 }
 
             }
