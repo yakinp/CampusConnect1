@@ -23,6 +23,11 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.background
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun LoginScreenV2(
@@ -71,10 +76,23 @@ fun LoginScreenV2(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "CampusConnect",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                text = buildAnnotatedString {
+
+                    withStyle(SpanStyle(color = Color.White)) {
+                        append("Camp")
+                    }
+
+                    withStyle(
+                        SpanStyle(
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    ) {
+                        append("X")
+                    }
+
+                },
+                fontSize = 44.sp,
+                fontWeight = FontWeight.ExtraBold
             )
 
             Spacer(modifier = Modifier.height(6.dp))

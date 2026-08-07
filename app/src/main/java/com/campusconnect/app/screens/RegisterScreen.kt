@@ -16,7 +16,19 @@ import com.campusconnect.app.constants.Roles
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.foundation.background
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Lock
 
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Badge
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -28,11 +40,14 @@ fun RegisterScreen(
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+
     var branch by remember { mutableStateOf("") }
     var semester by remember { mutableStateOf("") }
 
     var branchExpanded by remember { mutableStateOf(false) }
     var semesterExpanded by remember { mutableStateOf(false) }
+
+    var passwordVisible by remember { mutableStateOf(false) }
 
     val branches = listOf(
         // Traditional Branches
@@ -64,27 +79,60 @@ fun RegisterScreen(
     val auth = FirebaseAuth.getInstance()
     val db = FirebaseFirestore.getInstance()
     val context = LocalContext.current
+    var showVerifyDialog by remember { mutableStateOf(false) }
+    var registeredEmail by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp)
+            .background(MaterialTheme.colorScheme.background)
+            .padding(horizontal = 28.dp)
             .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.Center
     ) {
+
+        Spacer(modifier = Modifier.height(60.dp))
 
         Text(
             text = "Create Account",
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.displaySmall,
+            color = MaterialTheme.colorScheme.onBackground
         )
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(
+            text = "Join CampX and explore your campus in a smarter way.",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(28.dp))
 
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
-            label = { Text("Full Name") },
-            modifier = Modifier.fillMaxWidth()
+            placeholder = {
+                Text("Full Name")
+            },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Person,
+                    null
+                )
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = MaterialTheme.colorScheme.outline,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(62.dp)
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -92,8 +140,28 @@ fun RegisterScreen(
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("College Email") },
-            modifier = Modifier.fillMaxWidth()
+            placeholder = {
+                Text("College Email")
+            },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Email,
+                    null
+                )
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = MaterialTheme.colorScheme.outline,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(62.dp)
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -101,9 +169,52 @@ fun RegisterScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
-            visualTransformation = PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth()
+            placeholder = {
+                Text("Password")
+            },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Lock,
+                    null
+                )
+            },
+            trailingIcon = {
+
+                IconButton(
+                    onClick = {
+                        passwordVisible = !passwordVisible
+                    }
+                ) {
+
+                    Icon(
+                        if (passwordVisible)
+                            Icons.Outlined.Visibility
+                        else
+                            Icons.Outlined.VisibilityOff,
+                        null
+                    )
+
+                }
+
+            },
+            visualTransformation =
+                if (passwordVisible)
+                    androidx.compose.ui.text.input.VisualTransformation.None
+                else
+                    PasswordVisualTransformation(),
+            singleLine = true,
+            shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = MaterialTheme.colorScheme.outline,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(62.dp)
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -119,13 +230,29 @@ fun RegisterScreen(
                 value = branch,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Branch") },
+                placeholder = {
+                    Text("Branch")
+                },
+                leadingIcon = {
+                    Icon(Icons.Outlined.AccountCircle, null)
+                },
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = branchExpanded)
                 },
+                singleLine = true,
+                shape = RoundedCornerShape(20.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                    focusedBorderColor = MaterialTheme.colorScheme.outline,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White
+                ),
                 modifier = Modifier
                     .menuAnchor()
                     .fillMaxWidth()
+                    .height(62.dp)
             )
 
             DropdownMenu(
@@ -168,17 +295,29 @@ fun RegisterScreen(
                 value = semester,
                 onValueChange = {},
                 readOnly = true,
-                label = {
+                placeholder = {
                     Text("Semester")
                 },
-                trailingIcon = {
-                    ExposedDropdownMenuDefaults.TrailingIcon(
-                        expanded = semesterExpanded
-                    )
+                leadingIcon = {
+                    Icon(Icons.Outlined.CalendarMonth, null)
                 },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = semesterExpanded)
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(20.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                    focusedBorderColor = MaterialTheme.colorScheme.outline,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White
+                ),
                 modifier = Modifier
                     .menuAnchor()
                     .fillMaxWidth()
+                    .height(62.dp)
             )
 
             DropdownMenu(
@@ -213,19 +352,32 @@ fun RegisterScreen(
         OutlinedTextField(
             value = rollNo,
             onValueChange = { rollNo = it },
-            label = { Text("Roll Number") },
-            modifier = Modifier.fillMaxWidth()
+            placeholder = {
+                Text("Roll Number")
+            },
+            leadingIcon = {
+                Icon(Icons.Outlined.Badge, null)
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(20.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedBorderColor = MaterialTheme.colorScheme.outline,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(62.dp)
         )
 
         Spacer(modifier = Modifier.height(20.dp))
         Button(
             onClick = {
 
-                Toast.makeText(
-                    context,
-                    "Create Account Clicked",
-                    Toast.LENGTH_SHORT
-                ).show()
+
 
                 auth.createUserWithEmailAndPassword(email.trim(), password)
                     .addOnCompleteListener { task ->
@@ -234,11 +386,11 @@ fun RegisterScreen(
 
                             val uid = auth.currentUser!!.uid
                             auth.currentUser?.sendEmailVerification()
-                                ?.addOnSuccessListener {
+                                ?.addOnFailureListener {
 
                                     Toast.makeText(
                                         context,
-                                        "Verification email sent. Please check your inbox.",
+                                        it.message,
                                         Toast.LENGTH_LONG
                                     ).show()
 
@@ -285,13 +437,8 @@ fun RegisterScreen(
                                 .set(user)
                                 .addOnSuccessListener {
 
-                                    Toast.makeText(
-                                        context,
-                                        "Registration successful. Please verify your email before logging in.",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-
-                                    onBackToLogin()
+                                    registeredEmail = email
+                                    showVerifyDialog = true
 
                                 }
                                 .addOnFailureListener {
@@ -331,6 +478,73 @@ fun RegisterScreen(
         ) {
             Text("Already have an account? Login")
         }
+
+    }
+
+    if (showVerifyDialog) {
+
+        AlertDialog(
+
+            onDismissRequest = {},
+
+            title = {
+
+                Text("Verify Your Email")
+
+            },
+
+            text = {
+
+                Column {
+
+                    Text(
+                        text = "📧 A verification email has been sent to",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = registeredEmail,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = "Please check your Inbox or Spam folder, then verify your email before logging in.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                }
+
+            },
+
+            confirmButton = {
+
+                Button(
+
+                    onClick = {
+
+                        showVerifyDialog = false
+
+                        auth.signOut()
+
+                        onBackToLogin()
+
+                    }
+
+                ) {
+
+                    Text("OK")
+
+                }
+
+            }
+
+        )
 
     }
 

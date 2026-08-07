@@ -44,6 +44,9 @@ import com.campusconnect.app.viewmodel.CampusNewsViewModel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
+
 
 data class StudentDashboardItem(
     val title: String,
@@ -217,34 +220,92 @@ fun StudentHomeContent(
                 modifier = Modifier.padding(22.dp)
             ) {
 
-                Text(
-                    text = greeting,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top
+                ) {
 
-                Spacer(modifier = Modifier.height(6.dp))
+                    Column {
 
-                Text(
-                    text = "CampusConnect",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
-                )
+                        Text(
+                            text = greeting,
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
 
-                Text(
-                    text = "Welcome back 👋",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                        Text(
+                            text = "Welcome back 👋",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
+
+                        border = BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                        )
+                    ) {
+
+                        Row(
+                            modifier = Modifier.padding(
+                                horizontal = 10.dp,
+                                vertical = 6.dp
+                            ),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+
+                            Text(
+                                text = "🎓",
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+
+                            Spacer(modifier = Modifier.width(6.dp))
+
+                            Text(
+                                buildAnnotatedString {
+
+                                    withStyle(
+                                        SpanStyle(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    ) {
+                                        append("Camp")
+                                    }
+
+                                    withStyle(
+                                        SpanStyle(
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                    ) {
+                                        append("X")
+                                    }
+
+                                },
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+
+                        }
+
+                    }
+
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
 
                 HorizontalDivider(
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
+                    modifier = Modifier.width(120.dp),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
                     thickness = 1.dp
                 )
 
@@ -255,6 +316,7 @@ fun StudentHomeContent(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
             }
         }
 
