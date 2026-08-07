@@ -255,7 +255,7 @@ fun RegisterScreen(
                     .height(62.dp)
             )
 
-            DropdownMenu(
+            ExposedDropdownMenu(
                 expanded = branchExpanded,
                 onDismissRequest = {
                     branchExpanded = false
@@ -320,29 +320,21 @@ fun RegisterScreen(
                     .height(62.dp)
             )
 
-            DropdownMenu(
+            ExposedDropdownMenu(
                 expanded = semesterExpanded,
                 onDismissRequest = {
                     semesterExpanded = false
                 }
             ) {
-
                 semesters.forEach {
-
                     DropdownMenuItem(
-                        text = {
-                            Text(it)
-                        },
+                        text = { Text(it) },
                         onClick = {
-
                             semester = it
                             semesterExpanded = false
-
                         }
                     )
-
                 }
-
             }
 
         }
