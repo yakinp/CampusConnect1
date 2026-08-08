@@ -49,6 +49,8 @@ fun RegisterScreen(
 
     var passwordVisible by remember { mutableStateOf(false) }
 
+    var isRegistering by remember { mutableStateOf(false) }
+
     val branches = listOf(
         // Traditional Branches
         "Civil Engineering (CE)",
@@ -366,9 +368,14 @@ fun RegisterScreen(
         )
 
         Spacer(modifier = Modifier.height(20.dp))
+
         Button(
+            enabled = !isRegistering,
             onClick = {
 
+                // -----------------------------
+                // CHECK EMPTY FIELDS
+                // -----------------------------
                 if (
                     name.isBlank() ||
                     email.isBlank() ||
@@ -385,102 +392,140 @@ fun RegisterScreen(
                     ).show()
 
                     return@Button
-
                 }
 
+                // -----------------------------
+                // START LOADING
+                // -----------------------------
+                isRegistering = true
+
+                // -----------------------------
+                // CREATE FIREBASE ACCOUNT
+                // -----------------------------
                 auth.createUserWithEmailAndPassword(
                     email.trim(),
                     password
-                )
-                    .addOnCompleteListener { task ->
+                ).addOnCompleteListener { task ->
 
-                        if (task.isSuccessful) {
+                    if (task.isSuccessful) {
 
-                            val uid = auth.currentUser!!.uid
-                            auth.currentUser?.sendEmailVerification()
-                                ?.addOnSuccessListener {
+                        val uid = auth.currentUser!!.uid
 
-                                    Toast.makeText(
-                                        context,
-                                        "Verification email sent successfully.",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                        // -----------------------------
+                        // SEND VERIFICATION EMAIL
+                        // -----------------------------
+                        auth.currentUser?.sendEmailVerification()
+                            ?.addOnFailureListener {
 
-                                }
-                                ?.addOnFailureListener {
-
-                                    Toast.makeText(
-                                        context,
-                                        it.message ?: "Failed to send verification email.",
-                                        Toast.LENGTH_LONG
-                                    ).show()
-
-                                }
-                            val year = when (semester.toInt()) {
-
-                                1, 2 -> "1"
-
-                                3, 4 -> "2"
-
-                                5, 6 -> "3"
-
-                                7, 8 -> "4"
-
-                                else -> "1"
+                                Toast.makeText(
+                                    context,
+                                    it.message
+                                        ?: "Failed to send verification email.",
+                                    Toast.LENGTH_LONG
+                                ).show()
 
                             }
 
-                            val user = hashMapOf(
+                        // -----------------------------
+                        // CALCULATE YEAR
+                        // -----------------------------
+                        val year = when (semester.toInt()) {
 
-                                "name" to name,
-                                "email" to email,
-                                "branch" to branch,
-                                "semester" to semester,
-                                "year" to year,
-                                "rollNo" to rollNo,
-                                "role" to Roles.STUDENT,
-                                "adminType" to "",
-                                "department" to branch,
-                                "semesterAccess" to emptyList<String>()
-                            )
+                            1, 2 -> "1"
 
-                            db.collection("users")
-                                .document(uid)
-                                .set(user)
-                                .addOnSuccessListener {
+                            3, 4 -> "2"
 
-                                    registeredEmail = email
-                                    showVerifyDialog = true
+                            5, 6 -> "3"
 
-                                }
-                                .addOnFailureListener {
+                            7, 8 -> "4"
 
-                                    Toast.makeText(
-                                        context,
-                                        "User created but data not saved",
-                                        Toast.LENGTH_LONG
-                                    ).show()
-
-                                }
-
-                        } else {
-
-                            Toast.makeText(
-                                context,
-                                task.exception?.message ?: "Registration Failed",
-                                Toast.LENGTH_LONG
-                            ).show()
-
+                            else -> "1"
                         }
+
+                        // -----------------------------
+                        // USER DATA
+                        // -----------------------------
+                        val user = hashMapOf(
+
+                            "name" to name,
+                            "email" to email,
+                            "branch" to branch,
+                            "semester" to semester,
+                            "year" to year,
+                            "rollNo" to rollNo,
+                            "role" to Roles.STUDENT,
+                            "adminType" to "",
+                            "department" to branch,
+                            "semesterAccess" to emptyList<String>()
+
+                        )
+
+                        // -----------------------------
+                        // SAVE USER TO FIRESTORE
+                        // -----------------------------
+                        db.collection("users")
+                            .document(uid)
+                            .set(user)
+                            .addOnSuccessListener {
+
+                                // Stop loading
+                                isRegistering = false
+
+                                // Show verification dialog
+                                registeredEmail = email
+                                showVerifyDialog = true
+
+                            }
+                            .addOnFailureListener {
+
+                                // Stop loading
+                                isRegistering = false
+
+                                Toast.makeText(
+                                    context,
+                                    "User created but data not saved",
+                                    Toast.LENGTH_LONG
+                                ).show()
+
+                            }
+
+                    } else {
+
+                        // -----------------------------
+                        // REGISTRATION FAILED
+                        // -----------------------------
+                        isRegistering = false
+
+                        Toast.makeText(
+                            context,
+                            task.exception?.message
+                                ?: "Registration Failed",
+                            Toast.LENGTH_LONG
+                        ).show()
 
                     }
 
+                }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
 
-            Text("Create Account")
+            // -----------------------------
+            // BUTTON CONTENT
+            // -----------------------------
+            if (isRegistering) {
 
+                CircularProgressIndicator(
+                    modifier = Modifier.size(22.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
+
+            } else {
+
+                Text("Create Account")
+
+            }
         }
 
         Spacer(modifier = Modifier.height(12.dp))

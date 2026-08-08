@@ -200,6 +200,8 @@ fun StudentHomeContent(
             .padding(16.dp)
     ) {
 
+        // ==================== PREMIUM HEADER ====================
+
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
@@ -216,62 +218,79 @@ fun StudentHomeContent(
         ) {
 
             Column(
-                modifier = Modifier.padding(22.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = 20.dp,
+                        vertical = 20.dp
+                    )
             ) {
+
+                // ==================== GREETING ====================
+
+                Text(
+                    text = greeting,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1
+                )
+
+                Spacer(
+                    modifier = Modifier.height(4.dp)
+                )
+
+                // ==================== WELCOME + CAMPYX ====================
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
 
-                    Column {
+                    Text(
+                        text = "Welcome back 👋",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
 
-                        Text(
-                            text = greeting,
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
+                    Spacer(
+                        modifier = Modifier.weight(1f)
+                    )
 
-                        Spacer(modifier = Modifier.height(6.dp))
-
-                        Text(
-                            text = "Welcome back 👋",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                    }
+                    // ==================== CAMPYX BADGE ====================
 
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
-
+                        shape = RoundedCornerShape(11.dp),
+                        color = MaterialTheme.colorScheme.primary.copy(
+                            alpha = 0.10f
+                        ),
                         border = BorderStroke(
                             1.dp,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                            MaterialTheme.colorScheme.primary.copy(
+                                alpha = 0.18f
+                            )
                         )
                     ) {
 
                         Row(
                             modifier = Modifier.padding(
-                                horizontal = 10.dp,
-                                vertical = 6.dp
+                                horizontal = 14.dp,
+                                vertical = 8.dp
                             ),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
 
                             Text(
                                 text = "🎓",
-                                style = MaterialTheme.typography.bodyLarge
+                                style = MaterialTheme.typography.titleSmall
                             )
 
                             Spacer(modifier = Modifier.width(6.dp))
 
                             Text(
-                                buildAnnotatedString {
-
+                                text = buildAnnotatedString {
                                     withStyle(
                                         SpanStyle(
                                             color = MaterialTheme.colorScheme.onSurface,
@@ -289,33 +308,38 @@ fun StudentHomeContent(
                                     ) {
                                         append("X")
                                     }
-
                                 },
-                                style = MaterialTheme.typography.bodyLarge
+                                style = MaterialTheme.typography.titleSmall
                             )
-
                         }
-
                     }
-
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(
+                    modifier = Modifier.height(18.dp)
+                )
+
+                // ==================== ACCENT LINE ====================
 
                 HorizontalDivider(
                     modifier = Modifier.width(120.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                    color = MaterialTheme.colorScheme.primary.copy(
+                        alpha = 0.35f
+                    ),
                     thickness = 1.dp
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(
+                    modifier = Modifier.height(14.dp)
+                )
+
+                // ==================== DESCRIPTION ====================
 
                 Text(
                     text = "Everything you need today.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-
             }
         }
 
@@ -667,13 +691,15 @@ fun StudentHomeContent(
                     Text(
                         text = news.title,
                         style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "👤 ${news.createdBy}"
+                        text = "👤 ${news.createdBy}",
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -685,12 +711,18 @@ fun StudentHomeContent(
 
                         regex.findAll(news.description).forEach { match ->
 
-                            append(
-                                selectedNews!!.description.substring(
-                                    lastIndex,
-                                    match.range.first
+                            withStyle(
+                                SpanStyle(
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
-                            )
+                            ) {
+                                append(
+                                    news.description.substring(
+                                        lastIndex,
+                                        match.range.first
+                                    )
+                                )
+                            }
 
                             pushStringAnnotation(
                                 tag = "URL",
@@ -698,7 +730,7 @@ fun StudentHomeContent(
                             )
 
                             withStyle(
-                                style = SpanStyle(
+                                SpanStyle(
                                     color = MaterialTheme.colorScheme.primary,
                                     textDecoration = TextDecoration.Underline
                                 )
@@ -711,7 +743,13 @@ fun StudentHomeContent(
                             lastIndex = match.range.last + 1
                         }
 
-                        append(news.description.substring(lastIndex))
+                        withStyle(
+                            SpanStyle(
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        ) {
+                            append(news.description.substring(lastIndex))
+                        }
                     }
 
                     ClickableText(
