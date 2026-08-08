@@ -1,6 +1,5 @@
 package com.campusconnect.app.screens
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.*
@@ -9,8 +8,6 @@ import com.campusconnect.app.components.BottomBar
 import com.campusconnect.app.components.StudentHomeContent
 import java.util.Calendar
 import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.tooling.preview.Preview
-import com.campusconnect.app.screens.StudentSubjectsScreen
 import androidx.compose.material3.MaterialTheme
 
 @Composable

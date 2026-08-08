@@ -5,8 +5,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.campusconnect.app.screens.AdminDashboardScreen
-import com.campusconnect.app.screens.LoginScreen
-import com.campusconnect.app.screens.NotesScreen
 import com.campusconnect.app.screens.RegisterScreen
 import com.campusconnect.app.screens.StudentDashboardScreen
 import com.campusconnect.app.screens.SuperAdminDashboardScreen

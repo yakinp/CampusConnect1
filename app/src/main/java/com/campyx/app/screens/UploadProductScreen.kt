@@ -23,7 +23,6 @@ import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.background
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -18,11 +18,9 @@ import coil.compose.AsyncImage
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import com.campusconnect.app.ui.chat.ChatListScreen
-import androidx.compose.ui.platform.LocalContext
 import com.google.firebase.auth.FirebaseAuth
 import androidx.navigation.NavController
 import com.campusconnect.app.viewmodel.ChatViewModel

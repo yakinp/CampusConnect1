@@ -44,7 +44,6 @@ import com.campusconnect.app.viewmodel.CampusNewsViewModel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Alignment
 
 

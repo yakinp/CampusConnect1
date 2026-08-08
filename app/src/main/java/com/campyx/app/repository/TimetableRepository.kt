@@ -5,7 +5,6 @@ import com.campusconnect.app.model.Timetable
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
-import java.util.UUID
 
 class TimetableRepository {
 

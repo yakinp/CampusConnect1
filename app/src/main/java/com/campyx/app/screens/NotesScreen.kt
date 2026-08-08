@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.model.Note
 import com.campusconnect.app.viewmodel.AuthViewModel
 import com.campusconnect.app.viewmodel.NotesViewModel
 import com.campusconnect.app.components.NoteCard
