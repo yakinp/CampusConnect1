@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

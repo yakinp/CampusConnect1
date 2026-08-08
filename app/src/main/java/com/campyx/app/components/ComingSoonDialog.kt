@@ -1,4 +1,4 @@
-package com.campusconnect.app.components
+package com.campyx.app.components
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable

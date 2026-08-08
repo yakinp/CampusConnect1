@@ -1,4 +1,4 @@
-package com.campusconnect.app.constants
+package com.campyx.app.constants
 
 object Departments {
 

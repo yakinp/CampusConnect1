@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.viewmodel.SubjectsViewModel
-import com.campusconnect.app.viewmodel.AuthViewModel
+import com.campyx.app.viewmodel.SubjectsViewModel
+import com.campyx.app.viewmodel.AuthViewModel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 
@@ -40,7 +40,7 @@ fun NotesManagementScreen(
     }
 
     var selectedSubject by remember {
-        mutableStateOf<com.campusconnect.app.model.Subject?>(null)
+        mutableStateOf<com.campyx.app.model.Subject?>(null)
     }
 
     val authViewModel: AuthViewModel = viewModel()

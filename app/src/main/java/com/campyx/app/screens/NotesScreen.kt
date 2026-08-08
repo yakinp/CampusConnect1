@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -13,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.viewmodel.AuthViewModel
-import com.campusconnect.app.viewmodel.NotesViewModel
-import com.campusconnect.app.components.NoteCard
+import com.campyx.app.viewmodel.AuthViewModel
+import com.campyx.app.viewmodel.NotesViewModel
+import com.campyx.app.components.NoteCard
 import androidx.compose.foundation.background
 
 @Composable

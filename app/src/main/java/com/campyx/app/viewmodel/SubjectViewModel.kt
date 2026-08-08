@@ -1,9 +1,9 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
-import com.campusconnect.app.model.Subject
-import com.campusconnect.app.repository.SubjectsRepository
+import com.campyx.app.model.Subject
+import com.campyx.app.repository.SubjectsRepository
 
 class SubjectsViewModel : ViewModel() {
 

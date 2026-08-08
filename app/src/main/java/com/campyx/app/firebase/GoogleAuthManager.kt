@@ -1,4 +1,4 @@
-package com.campusconnect.app.firebase
+package com.campyx.app.firebase
 
 class GoogleAuthManager {
 }

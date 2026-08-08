@@ -1,10 +1,10 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.campusconnect.app.model.Chat
-import com.campusconnect.app.model.Message
-import com.campusconnect.app.repository.ChatRepository
-import com.campusconnect.app.repository.MessageRepository
+import com.campyx.app.model.Chat
+import com.campyx.app.model.Message
+import com.campyx.app.repository.ChatRepository
+import com.campyx.app.repository.MessageRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

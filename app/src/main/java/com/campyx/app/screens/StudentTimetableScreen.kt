@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -10,9 +10,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.model.Timetable
-import com.campusconnect.app.viewmodel.AuthViewModel
-import com.campusconnect.app.viewmodel.TimetableViewModel
+import com.campyx.app.model.Timetable
+import com.campyx.app.viewmodel.AuthViewModel
+import com.campyx.app.viewmodel.TimetableViewModel
 
 @Composable
 fun StudentTimetableScreen() {

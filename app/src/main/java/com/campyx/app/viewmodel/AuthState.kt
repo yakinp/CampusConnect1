@@ -1,4 +1,4 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 sealed class AuthState {
 

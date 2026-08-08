@@ -1,4 +1,4 @@
-package com.campusconnect.app
+package com.campyx.app
 
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -9,9 +9,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.campusconnect.app.navigation.AppNavigation
-import com.campusconnect.app.screens.SplashScreen
-import com.campusconnect.app.theme.CampusConnectTheme
+import com.campyx.app.navigation.AppNavigation
+import com.campyx.app.screens.SplashScreen
+import com.campyx.app.theme.CampusConnectTheme
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 

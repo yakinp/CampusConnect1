@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -12,7 +12,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
-import com.campusconnect.app.repository.NotesRepository
+import com.campyx.app.repository.NotesRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

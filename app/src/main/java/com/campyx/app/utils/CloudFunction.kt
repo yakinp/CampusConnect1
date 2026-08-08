@@ -1,4 +1,4 @@
-package com.campusconnect.app.utils
+package com.campyx.app.utils
 
 import com.google.firebase.functions.FirebaseFunctions
 

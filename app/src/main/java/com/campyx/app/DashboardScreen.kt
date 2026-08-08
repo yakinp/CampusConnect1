@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

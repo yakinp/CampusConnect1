@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -9,7 +9,7 @@ import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.LaunchedEffect
-import com.campusconnect.app.viewmodel.NotesViewModel
+import com.campyx.app.viewmodel.NotesViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import android.content.Intent
@@ -55,7 +55,7 @@ fun AdminSubjectNotesScreen(
     }
 
     var selectedNote by remember {
-        mutableStateOf<com.campusconnect.app.model.Note?>(null)
+        mutableStateOf<com.campyx.app.model.Note?>(null)
     }
 
 

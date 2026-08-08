@@ -1,6 +1,6 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
-import com.campusconnect.app.model.CampusNews
+import com.campyx.app.model.CampusNews
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import java.util.UUID

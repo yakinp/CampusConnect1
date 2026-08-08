@@ -1,6 +1,6 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
-import com.campusconnect.app.model.Chat
+import com.campyx.app.model.Chat
 import com.google.firebase.firestore.FirebaseFirestore
 
 class ChatRepository {

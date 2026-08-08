@@ -1,4 +1,4 @@
-package com.campusconnect.app.ui
+package com.campyx.app.ui
 
 class theme {
 }

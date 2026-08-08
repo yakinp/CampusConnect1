@@ -1,8 +1,8 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.campusconnect.app.model.Announcement
-import com.campusconnect.app.repository.AnnouncementRepository
+import com.campyx.app.model.Announcement
+import com.campyx.app.repository.AnnouncementRepository
 
 class AnnouncementViewModel : ViewModel() {
 

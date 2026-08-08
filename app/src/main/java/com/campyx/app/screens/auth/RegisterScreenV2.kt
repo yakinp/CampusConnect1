@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens.auth
+package com.campyx.app.screens.auth
 
 class RegisterScreenV2 {
 }

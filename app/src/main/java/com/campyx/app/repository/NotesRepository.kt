@@ -1,7 +1,7 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
 import android.net.Uri
-import com.campusconnect.app.model.Note
+import com.campyx.app.model.Note
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage

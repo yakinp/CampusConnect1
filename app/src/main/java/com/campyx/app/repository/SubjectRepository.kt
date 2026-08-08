@@ -1,6 +1,6 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
-import com.campusconnect.app.model.Subject
+import com.campyx.app.model.Subject
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.util.UUID

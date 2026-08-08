@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,8 +11,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.model.MarketplaceItem
-import com.campusconnect.app.viewmodel.MarketplaceViewModel
+import com.campyx.app.model.MarketplaceItem
+import com.campyx.app.viewmodel.MarketplaceViewModel
 import androidx.compose.ui.Alignment
 import coil.compose.AsyncImage
 import androidx.compose.material3.Tab
@@ -20,15 +20,15 @@ import androidx.compose.material3.TabRow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
-import com.campusconnect.app.ui.chat.ChatListScreen
+import com.campyx.app.ui.chat.ChatListScreen
 import com.google.firebase.auth.FirebaseAuth
 import androidx.navigation.NavController
-import com.campusconnect.app.viewmodel.ChatViewModel
+import com.campyx.app.viewmodel.ChatViewModel
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import kotlinx.coroutines.launch
-import com.campusconnect.app.ui.marketplace.MyListingsScreen
+import com.campyx.app.ui.marketplace.MyListingsScreen
 import java.net.URLEncoder
 
 

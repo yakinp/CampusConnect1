@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -8,9 +8,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.model.Announcement
-import com.campusconnect.app.viewmodel.AnnouncementViewModel
-import com.campusconnect.app.viewmodel.AuthViewModel
+import com.campyx.app.model.Announcement
+import com.campyx.app.viewmodel.AnnouncementViewModel
+import com.campyx.app.viewmodel.AuthViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.clickable

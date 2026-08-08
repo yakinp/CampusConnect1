@@ -1,4 +1,4 @@
-package com.campusconnect.app
+package com.campyx.app
 
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessagingService

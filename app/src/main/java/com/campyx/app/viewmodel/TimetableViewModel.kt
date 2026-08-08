@@ -1,9 +1,9 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
-import com.campusconnect.app.model.Timetable
-import com.campusconnect.app.repository.TimetableRepository
+import com.campyx.app.model.Timetable
+import com.campyx.app.repository.TimetableRepository
 
 class TimetableViewModel : ViewModel() {
 

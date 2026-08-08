@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens.auth
+package com.campyx.app.screens.auth
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -13,7 +13,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.viewmodel.AuthViewModel
+import com.campyx.app.viewmodel.AuthViewModel
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle

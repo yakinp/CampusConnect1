@@ -1,33 +1,33 @@
-package com.campusconnect.app.navigation
+package com.campyx.app.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.campusconnect.app.screens.AdminDashboardScreen
-import com.campusconnect.app.screens.RegisterScreen
-import com.campusconnect.app.screens.StudentDashboardScreen
-import com.campusconnect.app.screens.SuperAdminDashboardScreen
-import com.campusconnect.app.screens.UploadNotesScreen
-import com.campusconnect.app.screens.AdminProfileScreen
+import com.campyx.app.screens.AdminDashboardScreen
+import com.campyx.app.screens.RegisterScreen
+import com.campyx.app.screens.StudentDashboardScreen
+import com.campyx.app.screens.SuperAdminDashboardScreen
+import com.campyx.app.screens.UploadNotesScreen
+import com.campyx.app.screens.AdminProfileScreen
 import com.google.firebase.auth.FirebaseAuth
-import com.campusconnect.app.screens.SuperAdminProfileScreen
-import com.campusconnect.app.screens.auth.LoginScreenV2
-import com.campusconnect.app.screens.auth.ForgotPasswordScreen
-import com.campusconnect.app.screens.NotesManagementScreen
-import com.campusconnect.app.screens.AdminSubjectNotesScreen
-import com.campusconnect.app.screens.StudentSubjectNotesScreen
-import com.campusconnect.app.screens.CheckRoleScreen
-import com.campusconnect.app.screens.UploadTimetableScreen
-import com.campusconnect.app.screens.StudentTimetableScreen
-import com.campusconnect.app.screens.AdminAnnouncementScreen
-import com.campusconnect.app.screens.MarketplaceScreen
-import com.campusconnect.app.ui.marketplace.UploadProductScreen
-import com.campusconnect.app.screens.ProductDetailsScreen
-import com.campusconnect.app.ui.marketplace.EditProductScreen
-import com.campusconnect.app.ui.chat.ChatScreen
+import com.campyx.app.screens.SuperAdminProfileScreen
+import com.campyx.app.screens.auth.LoginScreenV2
+import com.campyx.app.screens.auth.ForgotPasswordScreen
+import com.campyx.app.screens.NotesManagementScreen
+import com.campyx.app.screens.AdminSubjectNotesScreen
+import com.campyx.app.screens.StudentSubjectNotesScreen
+import com.campyx.app.screens.CheckRoleScreen
+import com.campyx.app.screens.UploadTimetableScreen
+import com.campyx.app.screens.StudentTimetableScreen
+import com.campyx.app.screens.AdminAnnouncementScreen
+import com.campyx.app.screens.MarketplaceScreen
+import com.campyx.app.ui.marketplace.UploadProductScreen
+import com.campyx.app.screens.ProductDetailsScreen
+import com.campyx.app.ui.marketplace.EditProductScreen
+import com.campyx.app.ui.chat.ChatScreen
 import java.net.URLDecoder
-import com.campusconnect.app.screens.AdminCampusNewsScreen
+import com.campyx.app.screens.AdminCampusNewsScreen
 
 
 @Composable

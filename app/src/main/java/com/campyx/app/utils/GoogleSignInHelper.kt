@@ -1,4 +1,4 @@
-package com.campusconnect.app.utils
+package com.campyx.app.utils
 
 import android.content.Context
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions

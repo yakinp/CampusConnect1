@@ -1,9 +1,9 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import android.net.Uri
 import androidx.lifecycle.ViewModel
-import com.campusconnect.app.model.MarketplaceItem
-import com.campusconnect.app.repository.MarketplaceRepository
+import com.campyx.app.model.MarketplaceItem
+import com.campyx.app.repository.MarketplaceRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import com.campusconnect.app.components.BottomBar
-import com.campusconnect.app.components.SuperAdminHomeContent
+import com.campyx.app.components.BottomBar
+import com.campyx.app.components.SuperAdminHomeContent
 
 @Composable
 fun SuperAdminDashboardScreen(

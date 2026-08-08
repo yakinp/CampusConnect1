@@ -1,4 +1,4 @@
-package com.campusconnect.app.theme
+package com.campyx.app.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme

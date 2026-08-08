@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -7,8 +7,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.campusconnect.app.constants.Departments
-import com.campusconnect.app.constants.Semesters
+import com.campyx.app.constants.Departments
+import com.campyx.app.constants.Semesters
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

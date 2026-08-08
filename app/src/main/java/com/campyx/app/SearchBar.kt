@@ -1,4 +1,4 @@
-package com.campusconnect.app.components
+package com.campyx.app.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons

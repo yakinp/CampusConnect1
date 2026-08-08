@@ -1,9 +1,9 @@
-package com.campusconnect.app.ui.marketplace
+package com.campyx.app.ui.marketplace
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.viewmodel.MarketplaceViewModel
+import com.campyx.app.viewmodel.MarketplaceViewModel
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer

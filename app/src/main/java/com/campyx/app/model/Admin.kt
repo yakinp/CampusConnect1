@@ -1,4 +1,4 @@
-package com.campusconnect.app.model
+package com.campyx.app.model
 
 data class Admin(
 

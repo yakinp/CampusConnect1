@@ -1,6 +1,6 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
-import com.campusconnect.app.model.Message
+import com.campyx.app.model.Message
 import com.google.firebase.firestore.FirebaseFirestore
 
 class MessageRepository {

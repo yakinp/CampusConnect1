@@ -1,7 +1,7 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
 import com.google.firebase.firestore.FirebaseFirestore
-import com.campusconnect.app.model.Announcement
+import com.campyx.app.model.Announcement
 import java.util.UUID
 
 class AnnouncementRepository {

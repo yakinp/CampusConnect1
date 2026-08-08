@@ -1,4 +1,4 @@
-package com.campusconnect.app.components
+package com.campyx.app.components
 
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.height
-import com.campusconnect.app.theme.Card
+import com.campyx.app.theme.Card
 
 data class BottomNavItem(
     val title: String,

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.campusconnect.app"
+    namespace = "com.campyx.app"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.campusconnect.app"
+        applicationId = "com.campyx.app"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

@@ -1,8 +1,8 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.campusconnect.app.model.CampusNews
-import com.campusconnect.app.repository.CampusNewsRepository
+import com.campyx.app.model.CampusNews
+import com.campyx.app.repository.CampusNewsRepository
 
 class CampusNewsViewModel : ViewModel() {
 

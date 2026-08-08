@@ -1,4 +1,4 @@
-package com.campusconnect.app.ui.marketplace
+package com.campyx.app.ui.marketplace
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -17,8 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.campusconnect.app.model.MarketplaceItem
-import com.campusconnect.app.viewmodel.MarketplaceViewModel
+import com.campyx.app.model.MarketplaceItem
+import com.campyx.app.viewmodel.MarketplaceViewModel
 import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll

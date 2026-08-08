@@ -1,4 +1,4 @@
-package com.campusconnect.app.ui.chat
+package com.campyx.app.ui.chat
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -8,8 +8,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.model.Message
-import com.campusconnect.app.viewmodel.ChatViewModel
+import com.campyx.app.model.Message
+import com.campyx.app.viewmodel.ChatViewModel
 import com.google.firebase.auth.FirebaseAuth
 import java.util.UUID
 import java.text.SimpleDateFormat

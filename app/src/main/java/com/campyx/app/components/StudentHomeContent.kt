@@ -1,4 +1,4 @@
-package com.campusconnect.app.components
+package com.campyx.app.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -14,9 +14,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import com.campusconnect.app.viewmodel.AnnouncementViewModel
+import com.campyx.app.viewmodel.AnnouncementViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.model.Announcement
+import com.campyx.app.model.Announcement
 import androidx.compose.runtime.LaunchedEffect
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
@@ -31,7 +31,7 @@ import androidx.compose.foundation.text.ClickableText
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.campusconnect.app.repository.AuthRepository
+import com.campyx.app.repository.AuthRepository
 import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -39,8 +39,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import com.campusconnect.app.model.CampusNews
-import com.campusconnect.app.viewmodel.CampusNewsViewModel
+import com.campyx.app.model.CampusNews
+import com.campyx.app.viewmodel.CampusNewsViewModel
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 

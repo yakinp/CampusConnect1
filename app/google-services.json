@@ -51,6 +51,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "616913436217-5stbfa7esgaa5tsoeqntjehtch5tstfr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campyx.app",
+            "certificate_hash": "1eecd0fac8788b2bb126ca41ab5b9d0798066c45"
+          }
+        },
+        {
+          "client_id": "616913436217-kd2llkl7bicb4b7t3rhc217l9egmnenc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campyx.app",
+            "certificate_hash": "6250dbc5a5a1720e05b89015c2344cde3b0b2b0d"
+          }
+        },
+        {
           "client_id": "616913436217-dhb9vuda6pelj5k0ofkof3btmh35mfre.apps.googleusercontent.com",
           "client_type": 3
         }

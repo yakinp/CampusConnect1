@@ -1,4 +1,4 @@
-package com.campusconnect.app.repository
+package com.campyx.app.repository
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore

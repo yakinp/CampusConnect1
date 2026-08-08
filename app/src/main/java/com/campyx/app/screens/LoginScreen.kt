@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*

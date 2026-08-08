@@ -1,4 +1,4 @@
-package com.campusconnect.app.theme
+package com.campyx.app.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,8 +1,8 @@
-package com.campusconnect.app.viewmodel
+package com.campyx.app.viewmodel
 
 import androidx.lifecycle.ViewModel
 
-import com.campusconnect.app.repository.AuthRepository
+import com.campyx.app.repository.AuthRepository
 
 class AuthViewModel : ViewModel() {
 

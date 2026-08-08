@@ -1,4 +1,4 @@
-package com.campusconnect.app.screens
+package com.campyx.app.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -15,8 +15,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.campusconnect.app.components.NoteCard
-import com.campusconnect.app.viewmodel.NotesViewModel
+import com.campyx.app.components.NoteCard
+import com.campyx.app.viewmodel.NotesViewModel
 
 @Composable
 fun StudentSubjectNotesScreen(
