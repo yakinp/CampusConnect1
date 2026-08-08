@@ -28,6 +28,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
 fun LoginScreenV2(
@@ -257,9 +258,11 @@ fun LoginScreenV2(
 
                                     else -> {
 
+                                        FirebaseAuth.getInstance().signOut()
+
                                         Toast.makeText(
                                             context,
-                                            "Role not found",
+                                            "Account not found. Please create account again.",
                                             Toast.LENGTH_LONG
                                         ).show()
 

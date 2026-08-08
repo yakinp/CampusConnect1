@@ -8,8 +8,8 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.campusconnect.app" />
-                  <option name="mobileSdkAppId" value="1:616913436217:android:38289ebd19354ec0ee57e8" />
+                  <option name="appId" value="com.campyx.app" />
+                  <option name="mobileSdkAppId" value="1:616913436217:android:913d6e3762ae87eaee57e8" />
                   <option name="projectId" value="campusconnect-e82a8" />
                   <option name="projectNumber" value="616913436217" />
                 </ConnectionSetting>

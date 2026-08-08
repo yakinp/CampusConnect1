@@ -356,7 +356,8 @@ fun AppNavigation(
                         .signOut()
 
                     navController.navigate("login") {
-                        popUpTo(0)
+                        popUpTo(navController.graph.startDestinationId)
+                        var inclusive = true
                     }
 
                 }
@@ -399,10 +400,10 @@ fun AppNavigation(
             SuperAdminProfileScreen(
                 onLogout = {
 
-                    FirebaseAuth.getInstance().signOut()
-
                     navController.navigate("login") {
-                        popUpTo(0)
+                        popUpTo(navController.graph.startDestinationId) {
+                             var inclusive = true
+                        }
                     }
 
                 }

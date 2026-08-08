@@ -7,6 +7,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 @Composable
 fun SuperAdminProfileScreen(
@@ -43,6 +47,51 @@ fun SuperAdminProfileScreen(
             Text("Logout")
 
         }
+
+    }
+    Spacer(modifier = Modifier.height(12.dp))
+
+    OutlinedButton(
+        onClick = {
+
+            val currentUser = FirebaseAuth.getInstance().currentUser
+
+            currentUser?.let { user ->
+
+                FirebaseFirestore.getInstance()
+                    .collection("users")
+                    .document(user.uid)
+                    .delete()
+                    .addOnSuccessListener {
+
+                        user.delete()
+                            .addOnSuccessListener {
+
+                                FirebaseAuth.getInstance().signOut()
+
+                                onLogout()
+
+                            }
+                            .addOnFailureListener {
+
+                                FirebaseAuth.getInstance().signOut()
+
+                                onLogout()
+
+                            }
+
+                    }
+
+            }
+
+        }
+    ) {
+
+        Icon(Icons.Default.Delete, null)
+
+        Spacer(modifier = Modifier.width(8.dp))
+
+        Text("Delete Account")
 
     }
 

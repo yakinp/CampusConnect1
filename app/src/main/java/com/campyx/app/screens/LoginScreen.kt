@@ -77,7 +77,7 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "CampusConnect",
+            text = "",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold
         )
@@ -212,9 +212,11 @@ fun LoginScreen(
 
                                     else -> {
 
+                                        FirebaseAuth.getInstance().signOut()
+
                                         Toast.makeText(
                                             context,
-                                            "Role not found",
+                                            "Account not found. Please create account again.",
                                             Toast.LENGTH_LONG
                                         ).show()
 

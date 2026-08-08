@@ -13,6 +13,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 @Composable
 fun ProfileScreen(
     onLogout: () -> Unit
@@ -26,6 +28,9 @@ fun ProfileScreen(
     var department by remember { mutableStateOf("") }
     var semester by remember { mutableStateOf("") }
     var role by remember { mutableStateOf("") }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var isDeleting by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
 
@@ -128,6 +133,141 @@ fun ProfileScreen(
 
         }
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedButton(
+            onClick = {
+                showDeleteDialog = true
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+
+            Icon(
+                Icons.Default.Delete,
+                contentDescription = null
+            )
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text("Delete Account")
+
+        }
+
+    }
+    if (showDeleteDialog) {
+
+        AlertDialog(
+            onDismissRequest = {
+                showDeleteDialog = false
+            },
+
+            title = {
+                Text("Delete Account")
+            },
+
+            text = {
+                Text(
+                    "This will permanently delete your account and data. This action cannot be undone."
+                )
+            },
+
+            confirmButton = {
+
+                Button(
+                    onClick = {
+
+                        isDeleting = true
+
+                        val user = auth.currentUser
+                        val uid = user?.uid
+
+                        if (uid != null && user != null) {
+
+                            firestore.collection("users")
+                                .document(uid)
+                                .delete()
+                                .addOnSuccessListener {
+
+                                    user.delete()
+                                        .addOnSuccessListener {
+
+                                            Toast.makeText(
+                                                context,
+                                                "Account deleted successfully",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+
+                                            auth.signOut()
+
+                                            isDeleting = false
+                                            showDeleteDialog = false
+
+                                            onLogout()
+
+                                        }
+                                        .addOnFailureListener {
+
+                                            isDeleting = false
+
+                                            Toast.makeText(
+                                                context,
+                                                it.message ?: "Failed to delete account",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+
+                                        }
+
+                                }
+                                .addOnFailureListener {
+
+                                    isDeleting = false
+
+                                    Toast.makeText(
+                                        context,
+                                        "Failed to remove user data",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                }
+
+                        }
+
+                    }
+                ) {
+
+                    if (isDeleting) {
+
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp
+                        )
+
+                    } else {
+
+                        Text("Delete")
+
+                    }
+
+                }
+
+            },
+
+            dismissButton = {
+
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = false
+                    }
+                ) {
+
+                    Text("Cancel")
+
+                }
+
+            }
+
+        )
+
     }
 }
 @Composable
@@ -168,5 +308,5 @@ fun ProfileItem(
         }
 
     }
-
 }
+

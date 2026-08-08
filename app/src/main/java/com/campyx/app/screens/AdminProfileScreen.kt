@@ -3,7 +3,6 @@ package com.campyx.app.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.*
@@ -12,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import androidx.compose.material.icons.filled.Delete
 
 @Composable
 fun AdminProfileScreen(
@@ -75,14 +76,45 @@ fun AdminProfileScreen(
 
         OutlinedButton(
             onClick = {
-                // Change password later
+
+                val currentUser = FirebaseAuth.getInstance().currentUser
+
+                currentUser?.let { user ->
+
+                    FirebaseFirestore.getInstance()
+                        .collection("users")
+                        .document(user.uid)
+                        .delete()
+                        .addOnSuccessListener {
+
+                            user.delete()
+                                .addOnSuccessListener {
+
+                                    FirebaseAuth.getInstance().signOut()
+                                    onLogout()
+
+                                }
+                                .addOnFailureListener { e ->
+
+                                    android.util.Log.e("DELETE", e.message ?: "Unknown error")
+
+                                }
+                            println("DELETE SUCCESS")
+
+                        }
+
+                }
+
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(Icons.Default.Logout, null)
+
+            Icon(Icons.Default.Delete, null)
 
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Logout")
+
+            Text("Delete Account")
+
         }
     }
 }
