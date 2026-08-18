@@ -29,6 +29,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Badge
+import android.content.Intent
+import android.provider.Settings
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.Alignment
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,6 +95,57 @@ fun RegisterScreen(
     val context = LocalContext.current
     var showVerifyDialog by remember { mutableStateOf(false) }
     var registeredEmail by remember { mutableStateOf("") }
+    var emailAppOpened by remember { mutableStateOf(false) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner, emailAppOpened, showVerifyDialog) {
+
+        val observer = LifecycleEventObserver { _, event ->
+
+            if (
+                event == Lifecycle.Event.ON_RESUME &&
+                emailAppOpened &&
+                showVerifyDialog
+            ) {
+
+                auth.currentUser?.reload()
+                    ?.addOnCompleteListener {
+
+                        val user = auth.currentUser
+
+                        if (user?.isEmailVerified == true) {
+
+                            showVerifyDialog = false
+                            emailAppOpened = false
+
+                            auth.signOut()
+
+                            onBackToLogin()
+
+                        } else {
+
+                            Toast.makeText(
+                                context,
+                                "Please verify your email first.",
+                                Toast.LENGTH_LONG
+                            ).show()
+
+                        }
+
+                    }
+
+            }
+
+        }
+
+        lifecycleOwner.lifecycle.addObserver(observer)
+
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+
+    }
 
     Column(
         modifier = Modifier
@@ -103,7 +166,7 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "Join CampX and explore your campus in a smarter way.",
+            text = "Join CampyX and explore your campus in a smarter way.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -143,7 +206,7 @@ fun RegisterScreen(
             value = email,
             onValueChange = { email = it },
             placeholder = {
-                Text("College Email")
+                Text("Email")
             },
             leadingIcon = {
                 Icon(
@@ -172,7 +235,7 @@ fun RegisterScreen(
             value = password,
             onValueChange = { password = it },
             placeholder = {
-                Text("Password")
+                Text("Set Password")
             },
             leadingIcon = {
                 Icon(
@@ -537,7 +600,6 @@ fun RegisterScreen(
         }
 
     }
-
     if (showVerifyDialog) {
 
         AlertDialog(
@@ -546,7 +608,11 @@ fun RegisterScreen(
 
             title = {
 
-                Text("Verify Your Email")
+                Text(
+                    text = "Verify Your Email",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
 
             },
 
@@ -555,23 +621,44 @@ fun RegisterScreen(
                 Column {
 
                     Text(
-                        text = "📧 A verification email has been sent to",
-                        style = MaterialTheme.typography.bodyLarge
+                        text = "We've sent a verification link to:",
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
                         text = registeredEmail,
                         style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Please check your Inbox or Spam folder, then verify your email before logging in.",
+                        text = buildAnnotatedString {
+
+                            append("Open your email app and check your ")
+
+                            withStyle(
+                                SpanStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            ) {
+                                append("Spam folder")
+                            }
+
+                            append(
+                                " for the CampyX verification email. " +
+                                        "Tap the verification link to verify your account."
+                            )
+
+                        },
                         style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
@@ -585,17 +672,64 @@ fun RegisterScreen(
 
                     onClick = {
 
-                        showVerifyDialog = false
+                        emailAppOpened = true
 
-                        auth.signOut()
+                        try {
 
-                        onBackToLogin()
+                            val intent = Intent(
+                                Intent.ACTION_MAIN
+                            ).apply {
 
-                    }
+                                addCategory(Intent.CATEGORY_APP_EMAIL)
+
+                                addFlags(
+                                    Intent.FLAG_ACTIVITY_NEW_TASK
+                                )
+
+                            }
+
+                            context.startActivity(intent)
+
+                        } catch (e: Exception) {
+
+                            try {
+
+                                val intent = Intent(
+                                    Intent.ACTION_VIEW
+                                ).apply {
+
+                                    data = android.net.Uri.parse("mailto:")
+
+                                }
+
+                                context.startActivity(intent)
+
+                            } catch (e: Exception) {
+
+                                Toast.makeText(
+                                    context,
+                                    "No email app found.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
+                            }
+
+                        }
+
+                    },
+
+                    shape = RoundedCornerShape(18.dp),
+
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
 
                 ) {
 
-                    Text("OK")
+                    Text(
+                        text = "📧 Open Email App",
+                        fontWeight = FontWeight.Bold
+                    )
 
                 }
 

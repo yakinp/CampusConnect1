@@ -14,6 +14,8 @@ import com.campyx.app.viewmodel.AuthViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 
 @Composable
 fun AdminCampusNewsScreen() {
@@ -54,6 +56,7 @@ fun AdminCampusNewsScreen() {
         mutableStateOf(false)
     }
 
+    var isPublishing by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
 
@@ -102,9 +105,12 @@ fun AdminCampusNewsScreen() {
             .padding(20.dp)
     ) {
 
+        Spacer(modifier = Modifier.height(30.dp))
+
         Text(
             text = "Campus News",
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.headlineMedium,
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -129,7 +135,10 @@ fun AdminCampusNewsScreen() {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        Row {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
 
             Checkbox(
                 checked = pinned,
@@ -138,8 +147,13 @@ fun AdminCampusNewsScreen() {
                 }
             )
 
-            Text("Pin this news ")
+            Spacer(modifier = Modifier.width(4.dp))
 
+            Text(
+                text = "Pin this news",
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -147,9 +161,13 @@ fun AdminCampusNewsScreen() {
 
         Button(
 
+            enabled = !isPublishing,
+
             modifier = Modifier.fillMaxWidth(),
 
             onClick = {
+
+                isPublishing = true
 
                 if (isEditing) {
 
@@ -161,7 +179,11 @@ fun AdminCampusNewsScreen() {
 
                         description = description,
 
-                        department = if (role == "super_admin") "ALL" else department,
+                        department = if (role == "super_admin") {
+                            "ALL"
+                        } else {
+                            department
+                        },
 
                         pinned = pinned,
 
@@ -180,6 +202,8 @@ fun AdminCampusNewsScreen() {
                         news = updatedNews,
 
                         onSuccess = {
+
+                            isPublishing = false
 
                             Toast.makeText(
                                 context,
@@ -208,6 +232,8 @@ fun AdminCampusNewsScreen() {
 
                         onFailure = {
 
+                            isPublishing = false
+
                             Toast.makeText(
                                 context,
                                 it,
@@ -226,7 +252,11 @@ fun AdminCampusNewsScreen() {
 
                         description = description,
 
-                        department = if (role == "super_admin") "ALL" else department,
+                        department = if (role == "super_admin") {
+                            "ALL"
+                        } else {
+                            department
+                        },
 
                         pinned = pinned,
 
@@ -243,6 +273,8 @@ fun AdminCampusNewsScreen() {
                         news = news,
 
                         onSuccess = {
+
+                            isPublishing = false
 
                             Toast.makeText(
                                 context,
@@ -268,6 +300,8 @@ fun AdminCampusNewsScreen() {
 
                         onFailure = {
 
+                            isPublishing = false
+
                             Toast.makeText(
                                 context,
                                 it,
@@ -280,22 +314,28 @@ fun AdminCampusNewsScreen() {
 
                 }
 
-
-
             }
 
-        )
+        ) {
 
+            if (isPublishing) {
 
+                CircularProgressIndicator(
+                    modifier = Modifier.size(22.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
 
-        {
+            } else {
 
-            Text(
-                if (isEditing)
-                    "Update"
-                else
-                    "Publish"
-            )
+                Text(
+                    if (isEditing)
+                        "Update"
+                    else
+                        "Publish"
+                )
+
+            }
 
         }
 
@@ -303,7 +343,8 @@ fun AdminCampusNewsScreen() {
 
         Text(
             text = "Campus News",
-            style = MaterialTheme.typography.titleLarge
+            style = MaterialTheme.typography.titleLarge,
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(12.dp))

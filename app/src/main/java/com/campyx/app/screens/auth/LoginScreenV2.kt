@@ -322,6 +322,17 @@ fun LoginScreenV2(
 
             }
 
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = "New to CampyX? Create an account first.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
             Spacer(modifier = Modifier.height(20.dp))
 
             OutlinedButton(
@@ -334,15 +345,7 @@ fun LoginScreenV2(
                     containerColor = MaterialTheme.colorScheme.surface
                 ),
 
-                onClick = {
-
-                    Toast.makeText(
-                        context,
-                        "Google Sign-In coming soon",
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                }
+                onClick = onRegisterClick
 
             ) {
 
@@ -353,7 +356,7 @@ fun LoginScreenV2(
 
                 Spacer(modifier = Modifier.width(10.dp))
 
-                Text("Continue with Google")
+                Text("Create Account")
 
             }
 
@@ -373,19 +376,7 @@ fun LoginScreenV2(
 
             }
 
-            TextButton(
 
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.primary
-                ),
-
-                onClick = onRegisterClick
-
-            ) {
-
-                Text("Create Account")
-
-            }
 
         }
 

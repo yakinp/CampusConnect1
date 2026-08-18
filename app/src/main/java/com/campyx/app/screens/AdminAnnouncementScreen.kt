@@ -14,6 +14,10 @@ import com.campyx.app.viewmodel.AuthViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Alignment
+
+
 
 @Composable
 fun AdminAnnouncementScreen() {
@@ -35,6 +39,9 @@ fun AdminAnnouncementScreen() {
         mutableStateOf(listOf<Announcement>())
     }
     var showDeleteDialog by remember { mutableStateOf(false) }
+
+
+    var isPublishing by remember { mutableStateOf(false) }
 
     var announcementToDelete by remember {
         mutableStateOf<Announcement?>(null)
@@ -112,7 +119,8 @@ fun AdminAnnouncementScreen() {
 
         Text(
             text = "New Announcement",
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.headlineMedium,
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -132,12 +140,21 @@ fun AdminAnnouncementScreen() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(180.dp),
-            label = { Text("Description") }
+            label = {
+                Text(
+                    "Description",
+                    color = Color.White
+                )
+            }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        Row {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
 
             Checkbox(
                 checked = pinned,
@@ -146,13 +163,16 @@ fun AdminAnnouncementScreen() {
                 }
             )
 
-            Text("Pin this announcement")
+            Spacer(modifier = Modifier.width(4.dp))
 
+            Text(
+                text = "Pin this announcement",
+                color = MaterialTheme.colorScheme.onBackground,
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
-
-        var expanded by remember { mutableStateOf(false) }
 
         Button(
             onClick = {
@@ -188,10 +208,13 @@ fun AdminAnnouncementScreen() {
         }
 
         Button(
+            enabled = !isPublishing,
 
             modifier = Modifier.fillMaxWidth(),
 
             onClick = {
+
+                isPublishing = true
 
                 if (isEditing) {
 
@@ -225,6 +248,8 @@ fun AdminAnnouncementScreen() {
 
                         onSuccess = {
 
+                            isPublishing = false
+
                             Toast.makeText(
                                 context,
                                 "Announcement Updated",
@@ -242,15 +267,19 @@ fun AdminAnnouncementScreen() {
                             announcementViewModel.getAnnouncements(
                                 studentDepartment = department,
                                 studentSemester = semester,
+
                                 onSuccess = {
                                     announcements = it
                                 },
+
                                 onFailure = {}
                             )
 
                         },
 
                         onFailure = {
+
+                            isPublishing = false
 
                             Toast.makeText(
                                 context,
@@ -270,7 +299,11 @@ fun AdminAnnouncementScreen() {
 
                         description = description,
 
-                        department = if (role == "super_admin") "ALL" else department,
+                        department = if (role == "super_admin") {
+                            "ALL"
+                        } else {
+                            department
+                        },
 
                         semester = semester,
 
@@ -290,6 +323,8 @@ fun AdminAnnouncementScreen() {
 
                         onSuccess = {
 
+                            isPublishing = false
+
                             Toast.makeText(
                                 context,
                                 "Announcement Published",
@@ -304,15 +339,19 @@ fun AdminAnnouncementScreen() {
                             announcementViewModel.getAnnouncements(
                                 studentDepartment = department,
                                 studentSemester = semester,
+
                                 onSuccess = {
                                     announcements = it
                                 },
+
                                 onFailure = {}
                             )
 
                         },
 
                         onFailure = {
+
+                            isPublishing = false
 
                             Toast.makeText(
                                 context,
@@ -326,51 +365,56 @@ fun AdminAnnouncementScreen() {
 
                 }
 
+            }
 
+        ) {
+
+            if (isPublishing) {
+
+                CircularProgressIndicator(
+                    modifier = Modifier.size(22.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
+
+            } else {
+
+                Text(
+                    if (isEditing)
+                        "Update"
+                    else
+                        "Publish"
+                )
 
             }
 
-        )
-
-
-
-        {
-
-            Text(
-                if (isEditing)
-                    "Update"
-                else
-                    "Publish"
-            )
-
         }
+
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
             text = "Announcements",
-            style = MaterialTheme.typography.titleLarge
+            style = MaterialTheme.typography.titleLarge,
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        LazyColumn {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
 
             items(announcements) { announcement ->
+
                 Card(
                     modifier = Modifier
-                        .width(250.dp)
-                        .padding(end = 12.dp)
+                        .fillMaxWidth()
                         .clickable {
 
                             selectedAnnouncement = announcement
                             showBottomSheet = true
-
-                            Toast.makeText(
-                                context,
-                                "Clicked: ${announcement.title}",
-                                Toast.LENGTH_SHORT
-                            ).show()
 
                         }
                 ) {
@@ -397,9 +441,14 @@ fun AdminAnnouncementScreen() {
                             TextButton(
                                 onClick = {
 
-                                    announcementToDelete = announcement
+                                    isEditing = true
 
-                                    showDeleteDialog = true
+                                    editingAnnouncement = announcement
+
+                                    title = announcement.title
+                                    description = announcement.description
+                                    pinned = announcement.pinned
+                                    semester = announcement.semester
 
                                 }
                             ) {
@@ -409,14 +458,8 @@ fun AdminAnnouncementScreen() {
                             TextButton(
                                 onClick = {
 
-                                    isEditing = true
-
-                                    editingAnnouncement = announcement
-
-                                    title = announcement.title
-                                    description = announcement.description
-                                    pinned = announcement.pinned
-                                    semester = announcement.semester
+                                    announcementToDelete = announcement
+                                    showDeleteDialog = true
 
                                 }
                             ) {
