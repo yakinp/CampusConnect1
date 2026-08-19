@@ -116,6 +116,7 @@ class ChatViewModel : ViewModel() {
 
     }
     fun loadChats(userUid: String) {
+        android.util.Log.d("CHAT_DEBUG", "Loading chats for UID: $userUid")
 
         chatRepository.getChats(
 

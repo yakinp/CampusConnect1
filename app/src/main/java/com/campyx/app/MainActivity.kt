@@ -14,11 +14,94 @@ import com.campyx.app.screens.SplashScreen
 import com.campyx.app.theme.CampusConnectTheme
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.InstallStateUpdatedListener
+import com.google.android.play.core.install.model.InstallStatus
+import com.google.android.play.core.install.model.UpdateAvailability
+import com.google.android.play.core.install.model.AppUpdateType
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.Text
 
 class MainActivity : ComponentActivity() {
+    private var updateDownloaded = false
+    private lateinit var appUpdateManager: AppUpdateManager
+
+    private val installStateUpdatedListener =
+        InstallStateUpdatedListener { state ->
+
+            if (state.installStatus() == InstallStatus.DOWNLOADED) {
+
+                runOnUiThread {
+
+                    updateReady = true
+
+                }
+
+            }
+        }
+
+    private fun installDownloadedUpdate() {
+
+        appUpdateManager.completeUpdate()
+
+    }
+    private var updateReady by mutableStateOf(false)
+
+    private fun checkForAppUpdate() {
+
+        appUpdateManager.appUpdateInfo
+            .addOnSuccessListener { appUpdateInfo ->
+
+                if (
+                    appUpdateInfo.updateAvailability() ==
+                    UpdateAvailability.UPDATE_AVAILABLE
+                    &&
+                    appUpdateInfo.isUpdateTypeAllowed(
+                        AppUpdateType.FLEXIBLE
+                    )
+                ) {
+
+                    appUpdateManager.startUpdateFlowForResult(
+                        appUpdateInfo,
+                        AppUpdateType.FLEXIBLE,
+                        this,
+                        1001
+                    )
+                }
+            }
+    }
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { isGranted ->
+
+            if (isGranted) {
+                // Notifications allowed
+            } else {
+                // Notifications denied
+            }
+
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        appUpdateManager =
+            AppUpdateManagerFactory.create(this)
+
+        appUpdateManager.registerListener(
+            installStateUpdatedListener
+        )
 
         // Prevent white flash before Compose loads
         window.setBackgroundDrawable(
@@ -43,6 +126,9 @@ class MainActivity : ComponentActivity() {
         setContent {
 
             CampusConnectTheme {
+                var updateReady by remember {
+                    mutableStateOf(false)
+                }
 
                 var showSplash by remember {
                     mutableStateOf(true)
@@ -50,6 +136,57 @@ class MainActivity : ComponentActivity() {
 
                 var startDestination by remember {
                     mutableStateOf("login")
+                }
+
+                if (updateReady) {
+
+                    AlertDialog(
+                        onDismissRequest = {
+                            updateReady = false
+                        },
+
+                        title = {
+                            Text(
+                                text = "Update Ready 🎉",
+                                fontWeight = FontWeight.Bold
+                            )
+                        },
+
+                        text = {
+                            Text(
+                                text = "The latest version of CampyX has been downloaded. Restart the app to install the update."
+                            )
+                        },
+
+                        confirmButton = {
+
+                            Button(
+                                onClick = {
+
+                                    updateReady = false
+
+                                    appUpdateManager.completeUpdate()
+
+                                }
+                            ) {
+                                Text("Restart Now")
+                            }
+
+                        },
+
+                        dismissButton = {
+
+                            TextButton(
+                                onClick = {
+                                    updateReady = false
+                                }
+                            ) {
+                                Text("Later")
+                            }
+
+                        }
+                    )
+
                 }
 
                 LaunchedEffect(Unit) {
@@ -72,38 +209,57 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    val uid = FirebaseAuth.getInstance().currentUser?.uid
+                    val auth = FirebaseAuth.getInstance()
+                    val user = auth.currentUser
 
-                    if (uid == null) {
+                    if (user == null) {
 
                         finishSplash("login")
 
                     } else {
 
-                        FirebaseFirestore.getInstance()
-                            .collection("users")
-                            .document(uid)
-                            .get()
-                            .addOnSuccessListener { document ->
+                        user.reload().addOnCompleteListener {
 
-                                val destination = when (document.getString("role")) {
-                                    "student" -> "student_dashboard"
-                                    "admin" -> "admin_dashboard"
-                                    "super_admin" -> "super_admin_dashboard"
-                                    else -> "login"
-                                }
+                            val refreshedUser = auth.currentUser
 
-                                finishSplash(destination)
+                            if (refreshedUser == null || !refreshedUser.isEmailVerified) {
 
-                            }
-                            .addOnFailureListener {
-
+                                auth.signOut()
                                 finishSplash("login")
 
+                            } else {
+
+                                val uid = refreshedUser.uid
+
+                                FirebaseFirestore.getInstance()
+                                    .collection("users")
+                                    .document(uid)
+                                    .get()
+                                    .addOnSuccessListener { document ->
+
+                                        val destination = when (document.getString("role")) {
+
+                                            "student" -> "student_dashboard"
+
+                                            "admin" -> "admin_dashboard"
+
+                                            "super_admin" -> "super_admin_dashboard"
+
+                                            else -> "login"
+                                        }
+
+                                        finishSplash(destination)
+
+                                    }
+                                    .addOnFailureListener {
+
+                                        auth.signOut()
+                                        finishSplash("login")
+
+                                    }
                             }
-
+                        }
                     }
-
                 }
 
                 if (showSplash) {
@@ -119,9 +275,32 @@ class MainActivity : ComponentActivity() {
                 }
 
             }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+
+                LaunchedEffect(Unit) {
+
+                    if (
+                        ContextCompat.checkSelfPermission(
+                            this@MainActivity,
+                            Manifest.permission.POST_NOTIFICATIONS
+                        ) != PackageManager.PERMISSION_GRANTED
+                    ) {
+
+                        notificationPermissionLauncher.launch(
+                            Manifest.permission.POST_NOTIFICATIONS
+                        )
+
+                    }
+
+                }
+
+            }
 
         }
 
+
+        checkForAppUpdate()
     }
 
-}
+
+    }

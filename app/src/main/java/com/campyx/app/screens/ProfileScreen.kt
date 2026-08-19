@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.campyx.app.viewmodel.AuthViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 
 @Composable
@@ -81,6 +83,7 @@ fun ProfileScreen(
     val green = Color(0xFF00C98B)
 
     val red = Color(0xFFFF5C5C)
+    val authViewModel: AuthViewModel = viewModel()
 
     val backgroundColor =
         MaterialTheme.colorScheme.background
@@ -821,92 +824,35 @@ fun ProfileScreen(
 
                         isDeleting = true
 
-                        val user =
-                            auth.currentUser
+                        authViewModel.deleteAccount(
 
-                        val uid =
-                            user?.uid
+                            onSuccess = {
 
+                                Toast.makeText(
+                                    context,
+                                    "Account deleted successfully",
+                                    Toast.LENGTH_LONG
+                                ).show()
 
-                        if (
-                            uid != null &&
-                            user != null
-                        ) {
+                                isDeleting = false
+                                showDeleteDialog = false
 
-                            firestore
-                                .collection("users")
-                                .document(uid)
-                                .delete()
-                                .addOnSuccessListener {
+                                onLogout()
+                            },
 
-                                    user.delete()
-                                        .addOnSuccessListener {
+                            onFailure = { error ->
 
-                                            Toast.makeText(
+                                isDeleting = false
 
-                                                context,
+                                Toast.makeText(
+                                    context,
+                                    error,
+                                    Toast.LENGTH_LONG
+                                ).show()
 
-                                                "Account deleted successfully",
+                            }
 
-                                                Toast.LENGTH_LONG
-
-                                            ).show()
-
-
-                                            auth.signOut()
-
-                                            isDeleting =
-                                                false
-
-                                            showDeleteDialog =
-                                                false
-
-                                            onLogout()
-
-                                        }
-                                        .addOnFailureListener {
-
-                                            isDeleting =
-                                                false
-
-                                            Toast.makeText(
-
-                                                context,
-
-                                                it.message
-                                                    ?: "Failed to delete account",
-
-                                                Toast.LENGTH_LONG
-
-                                            ).show()
-
-                                        }
-
-                                }
-                                .addOnFailureListener {
-
-                                    isDeleting =
-                                        false
-
-                                    Toast.makeText(
-
-                                        context,
-
-                                        "Failed to remove user data",
-
-                                        Toast.LENGTH_LONG
-
-                                    ).show()
-
-                                }
-
-                        } else {
-
-                            isDeleting =
-                                false
-
-                        }
-
+                        )
                     },
 
                     colors =

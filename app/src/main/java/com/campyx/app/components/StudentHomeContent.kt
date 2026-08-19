@@ -582,14 +582,16 @@ fun StudentHomeContent(
                 Text(
                     text = announcement.title,
                     style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "👤 ${announcement.createdBy}",
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -645,8 +647,10 @@ fun StudentHomeContent(
 
                 ClickableText(
                     text = annotatedText,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        color = MaterialTheme.colorScheme.onSurface
+                    ),
                     onClick = { offset ->
-
                         annotatedText.getStringAnnotations(
                             tag = "URL",
                             start = offset,

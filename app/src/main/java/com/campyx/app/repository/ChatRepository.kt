@@ -9,41 +9,54 @@ class ChatRepository {
 
 
     fun getChats(
-
         userUid: String,
-
         onSuccess: (List<Chat>) -> Unit,
-
         onFailure: (String) -> Unit
-
     ) {
 
-        db.collection("chats")
+        val chatsRef = db.collection("chats")
+
+        chatsRef
+            .whereEqualTo("buyerUid", userUid)
             .get()
-            .addOnSuccessListener { documents ->
+            .addOnSuccessListener { buyerSnapshot ->
 
-                val chats = documents.toObjects(Chat::class.java)
-                    .filter {
+                chatsRef
+                    .whereEqualTo("sellerUid", userUid)
+                    .get()
+                    .addOnSuccessListener { sellerSnapshot ->
 
-                        it.buyerUid == userUid ||
-                                it.sellerUid == userUid
+                        val chats = (
+                                buyerSnapshot.toObjects(Chat::class.java) +
+                                        sellerSnapshot.toObjects(Chat::class.java)
+                                )
+                            .distinctBy { it.chatId }
+                            .sortedByDescending { it.lastMessageTime }
+
+                        android.util.Log.d(
+                            "CHAT_DEBUG",
+                            "Chats loaded successfully: ${chats.size}"
+                        )
+
+                        onSuccess(chats)
 
                     }
-                    .sortedByDescending {
+                    .addOnFailureListener {
 
-                        it.lastMessageTime
+                        onFailure(
+                            it.message ?: "Failed to load seller chats"
+                        )
 
                     }
-
-                onSuccess(chats)
 
             }
             .addOnFailureListener {
 
-                onFailure(it.message ?: "Failed")
+                onFailure(
+                    it.message ?: "Failed to load buyer chats"
+                )
 
             }
-
     }
 
     fun createOrOpenChat(

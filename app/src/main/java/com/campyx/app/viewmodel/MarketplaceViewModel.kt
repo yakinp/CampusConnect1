@@ -1,16 +1,19 @@
 package com.campyx.app.viewmodel
 
 import android.net.Uri
-import androidx.lifecycle.ViewModel
 import com.campyx.app.model.MarketplaceItem
 import com.campyx.app.repository.MarketplaceRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 
-class MarketplaceViewModel : ViewModel() {
+class MarketplaceViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = MarketplaceRepository()
+    private val repository = MarketplaceRepository(
+        application
+    )
 
     // Products
     private val _products = MutableStateFlow<List<MarketplaceItem>>(emptyList())

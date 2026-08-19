@@ -6,8 +6,15 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import java.util.UUID
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import java.io.ByteArrayOutputStream
+import android.content.Context
 
-class MarketplaceRepository {
+
+class MarketplaceRepository(
+    private val context: Context
+) {
 
     private val firestore = FirebaseFirestore.getInstance()
     private val storage = FirebaseStorage.getInstance()
@@ -64,36 +71,116 @@ class MarketplaceRepository {
 
         imageUris.forEach { uri ->
 
-            val imageRef = storage.reference
-                .child("marketplace/${UUID.randomUUID()}.jpg")
+            try {
 
-            imageRef.putFile(uri)
+                val inputStream =
+                    context.contentResolver.openInputStream(uri)
+                        ?: throw Exception("Unable to read image")
 
-                .continueWithTask { task ->
+                val originalBitmap =
+                    BitmapFactory.decodeStream(inputStream)
 
-                    if (!task.isSuccessful) {
-                        throw task.exception ?: Exception("Image upload failed")
+                inputStream.close()
+
+                if (originalBitmap == null) {
+                    throw Exception("Invalid image")
+                }
+
+                // Maximum image dimension
+                val maxSize = 1280
+
+                val scale = minOf(
+                    maxSize.toFloat() / originalBitmap.width,
+                    maxSize.toFloat() / originalBitmap.height,
+                    1f
+                )
+
+                val width =
+                    (originalBitmap.width * scale).toInt()
+
+                val height =
+                    (originalBitmap.height * scale).toInt()
+
+                val resizedBitmap =
+                    Bitmap.createScaledBitmap(
+                        originalBitmap,
+                        width,
+                        height,
+                        true
+                    )
+
+                // Compress to JPEG
+                val outputStream =
+                    ByteArrayOutputStream()
+
+                resizedBitmap.compress(
+                    Bitmap.CompressFormat.JPEG,
+                    80,
+                    outputStream
+                )
+
+                val imageBytes =
+                    outputStream.toByteArray()
+
+                originalBitmap.recycle()
+                resizedBitmap.recycle()
+                outputStream.close()
+
+                // Firebase Storage
+                val imageRef = storage.reference
+                    .child(
+                        "marketplace/${UUID.randomUUID()}.jpg"
+                    )
+
+                imageRef
+                    .putBytes(imageBytes)
+                    .continueWithTask { task ->
+
+                        if (!task.isSuccessful) {
+
+                            throw task.exception
+                                ?: Exception("Image upload failed")
+
+                        }
+
+                        imageRef.downloadUrl
+
+                    }
+                    .addOnSuccessListener { downloadUri ->
+
+                        imageUrls.add(
+                            downloadUri.toString()
+                        )
+
+                        uploadedCount++
+
+                        if (
+                            uploadedCount ==
+                            imageUris.size
+                        ) {
+
+                            onSuccess(imageUrls)
+
+                        }
+
+                    }
+                    .addOnFailureListener {
+
+                        onFailure(
+                            it.message
+                                ?: "Image upload failed"
+                        )
+
                     }
 
-                    imageRef.downloadUrl
-                }
+            } catch (e: Exception) {
 
-                .addOnSuccessListener { downloadUri ->
+                onFailure(
+                    e.message
+                        ?: "Image processing failed"
+                )
 
-                    imageUrls.add(downloadUri.toString())
-                    uploadedCount++
-
-                    if (uploadedCount == imageUris.size) {
-                        onSuccess(imageUrls)
-                    }
-
-                }
-
-                .addOnFailureListener {
-
-                    onFailure(it.message ?: "Image upload failed")
-
-                }
+            }
 
         }
     }

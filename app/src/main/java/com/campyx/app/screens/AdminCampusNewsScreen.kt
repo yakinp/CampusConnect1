@@ -389,30 +389,33 @@ fun AdminCampusNewsScreen() {
 
                         Row {
 
-                            TextButton(
-                                onClick = {
+                            if (role == "super_admin" || news.department == department) {
 
-                                    isEditing = true
-                                    editingNews = news
+                                TextButton(
+                                    onClick = {
 
-                                    title = news.title
-                                    description = news.description
-                                    pinned = news.pinned
+                                        isEditing = true
+                                        editingNews = news
 
+                                        title = news.title
+                                        description = news.description
+                                        pinned = news.pinned
+
+                                    }
+                                ) {
+                                    Text("Edit")
                                 }
-                            ) {
-                                Text("Edit")
-                            }
 
-                            TextButton(
-                                onClick = {
+                                TextButton(
+                                    onClick = {
 
-                                    newsToDelete = news
-                                    showDeleteDialog = true
+                                        newsToDelete = news
+                                        showDeleteDialog = true
 
+                                    }
+                                ) {
+                                    Text("Delete")
                                 }
-                            ) {
-                                Text("Delete")
                             }
 
                         }

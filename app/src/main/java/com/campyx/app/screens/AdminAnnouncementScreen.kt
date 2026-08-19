@@ -214,155 +214,194 @@ fun AdminAnnouncementScreen() {
 
             onClick = {
 
-                isPublishing = true
+                val cleanTitle = title.trim()
+                val cleanDescription = description.trim()
 
-                if (isEditing) {
+                when {
 
-                    val updatedAnnouncement = Announcement(
+                    cleanTitle.isEmpty() && cleanDescription.isEmpty() -> {
 
-                        id = editingAnnouncement!!.id,
+                        Toast.makeText(
+                            context,
+                            "Title and description are not written",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                        title = title,
+                    }
 
-                        description = description,
+                    cleanTitle.isEmpty() -> {
 
-                        department = department,
+                        Toast.makeText(
+                            context,
+                            "Title is not written",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                        semester = semester,
+                    }
 
-                        pinned = pinned,
+                    cleanDescription.isEmpty() -> {
 
-                        createdBy = if (role == "super_admin") {
-                            "Admin"
-                        } else {
-                            "$department Admin"
-                        },
+                        Toast.makeText(
+                            context,
+                            "Description is not written",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                        createdAt = editingAnnouncement!!.createdAt
+                    }
 
-                    )
+                    else -> {
 
-                    announcementViewModel.updateAnnouncement(
+                        isPublishing = true
 
-                        announcement = updatedAnnouncement,
+                        if (isEditing) {
 
-                        onSuccess = {
+                            val updatedAnnouncement = Announcement(
 
-                            isPublishing = false
+                                id = editingAnnouncement!!.id,
 
-                            Toast.makeText(
-                                context,
-                                "Announcement Updated",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                                title = title,
 
-                            isEditing = false
-                            editingAnnouncement = null
+                                description = description,
 
-                            title = ""
-                            description = ""
-                            pinned = false
-                            semester = "ALL"
+                                department = department,
 
-                            announcementViewModel.getAnnouncements(
-                                studentDepartment = department,
-                                studentSemester = semester,
+                                semester = semester,
 
-                                onSuccess = {
-                                    announcements = it
+                                pinned = pinned,
+
+                                createdBy = if (role == "super_admin") {
+                                    "Admin"
+                                } else {
+                                    "$department Admin"
                                 },
 
-                                onFailure = {}
+                                createdAt = editingAnnouncement!!.createdAt
+
                             )
 
-                        },
+                            announcementViewModel.updateAnnouncement(
 
-                        onFailure = {
-
-                            isPublishing = false
-
-                            Toast.makeText(
-                                context,
-                                it,
-                                Toast.LENGTH_LONG
-                            ).show()
-
-                        }
-
-                    )
-
-                } else {
-
-                    val announcement = Announcement(
-
-                        title = title,
-
-                        description = description,
-
-                        department = if (role == "super_admin") {
-                            "ALL"
-                        } else {
-                            department
-                        },
-
-                        semester = semester,
-
-                        pinned = pinned,
-
-                        createdBy = if (role == "super_admin") {
-                            "Admin"
-                        } else {
-                            "$department Admin"
-                        }
-
-                    )
-
-                    announcementViewModel.addAnnouncement(
-
-                        announcement = announcement,
-
-                        onSuccess = {
-
-                            isPublishing = false
-
-                            Toast.makeText(
-                                context,
-                                "Announcement Published",
-                                Toast.LENGTH_SHORT
-                            ).show()
-
-                            title = ""
-                            description = ""
-                            pinned = false
-                            semester = "ALL"
-
-                            announcementViewModel.getAnnouncements(
-                                studentDepartment = department,
-                                studentSemester = semester,
+                                announcement = updatedAnnouncement,
 
                                 onSuccess = {
-                                    announcements = it
+
+                                    isPublishing = false
+
+                                    Toast.makeText(
+                                        context,
+                                        "Announcement Updated",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                    isEditing = false
+                                    editingAnnouncement = null
+
+                                    title = ""
+                                    description = ""
+                                    pinned = false
+                                    semester = "ALL"
+
+                                    announcementViewModel.getAnnouncements(
+                                        studentDepartment = department,
+                                        studentSemester = semester,
+
+                                        onSuccess = {
+                                            announcements = it
+                                        },
+
+                                        onFailure = {}
+                                    )
+
                                 },
 
-                                onFailure = {}
+                                onFailure = {
+
+                                    isPublishing = false
+
+                                    Toast.makeText(
+                                        context,
+                                        it,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                }
+
                             )
 
-                        },
+                        } else {
 
-                        onFailure = {
+                            val announcement = Announcement(
 
-                            isPublishing = false
+                                title = title,
 
-                            Toast.makeText(
-                                context,
-                                it,
-                                Toast.LENGTH_LONG
-                            ).show()
+                                description = description,
+
+                                department = if (role == "super_admin") {
+                                    "ALL"
+                                } else {
+                                    department
+                                },
+
+                                semester = semester,
+
+                                pinned = pinned,
+
+                                createdBy = if (role == "super_admin") {
+                                    "Admin"
+                                } else {
+                                    "$department Admin"
+                                }
+
+                            )
+
+                            announcementViewModel.addAnnouncement(
+
+                                announcement = announcement,
+
+                                onSuccess = {
+
+                                    isPublishing = false
+
+                                    Toast.makeText(
+                                        context,
+                                        "Announcement Published",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                    title = ""
+                                    description = ""
+                                    pinned = false
+                                    semester = "ALL"
+
+                                    announcementViewModel.getAnnouncements(
+                                        studentDepartment = department,
+                                        studentSemester = semester,
+
+                                        onSuccess = {
+                                            announcements = it
+                                        },
+
+                                        onFailure = {}
+                                    )
+
+                                },
+
+                                onFailure = {
+
+                                    isPublishing = false
+
+                                    Toast.makeText(
+                                        context,
+                                        it,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                }
+
+                            )
 
                         }
-
-                    )
-
+                    }
                 }
 
             }

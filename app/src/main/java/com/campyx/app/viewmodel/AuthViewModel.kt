@@ -99,5 +99,16 @@ class AuthViewModel : ViewModel() {
         )
 
     }
+    fun deleteAccount(
+        onSuccess: () -> Unit,
+        onFailure: (String) -> Unit
+    ) {
+
+        repository.deleteAccount(
+            onSuccess,
+            onFailure
+        )
+
+    }
 }
 
